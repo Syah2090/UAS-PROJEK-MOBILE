@@ -46,7 +46,7 @@ foreach ($dosenData as $data) {
         [
             'nama'     => $data['nama'],
             'password' => Hash::make('Dosen123!'),
-            'role'     => 'Dosen',
+            'role'     => 'dosen',
             'status'   => 'Active',
         ]
     );

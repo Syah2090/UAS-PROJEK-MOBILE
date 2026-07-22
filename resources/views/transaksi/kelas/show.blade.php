@@ -2,52 +2,8 @@
 
 @section('title', 'Detail Kelas — ' . $kelas->kode_kelas)
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-@endsection
-
 @push('styles')
 <style>
-    /* ── Icon wrap ── */
-    .icon-wrap {
-        width: 42px; height: 42px;
-        background: #dbeafe; border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 20px; color: #1d4ed8; }
-
     /* ── Breadcrumb ── */
     .breadcrumb-wrap {
         display: flex; align-items: center; gap: 6px;
@@ -89,7 +45,6 @@
         margin-top: 6px; margin-bottom: 16px;
         max-width: 420px;
     }
-    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-badge {
         font-size: 12px; font-weight: 500;
         padding: 4px 12px; border-radius: 100px;
@@ -152,15 +107,9 @@
     .detail-value.muted { color: #c4c9d4; font-weight: 400; }
 
     /* Chips */
-    .chip {
-        font-size: 12px; padding: 3px 10px;
-        border-radius: 100px; display: inline-block;
-    }
     .chip-blue   { background: #dbeafe; color: #1e40af; }
     .chip-gray   { background: #f1f5f9; color: #475569; }
     .chip-indigo { background: #e0e7ff; color: #3730a3; }
-    .chip-green  { background: #dcfce7; color: #166534; }
-    .chip-red    { background: #fee2e2; color: #991b1b; }
 
     /* ── Schedule visual ── */
     .schedule-block {
@@ -254,27 +203,6 @@
     }
     .krs-empty i { font-size: 28px; display: block; margin-bottom: 8px; opacity: .4; }
 
-    /* ── Action buttons ── */
-    .btn-action {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 8px 18px; border-radius: 8px;
-        font-size: 13px; font-weight: 500; cursor: pointer;
-        text-decoration: none; transition: all .15s;
-        border: 1px solid transparent;
-    }
-    .btn-edit {
-        background: #1d4ed8; color: #fff; border-color: #1d4ed8;
-    }
-    .btn-edit:hover { background: #1e40af; color: #fff; }
-    .btn-back {
-        background: #fff; color: #6c757d; border-color: #dee2e6;
-    }
-    .btn-back:hover { background: #f8fafc; color: #495057; }
-    .btn-delete {
-        background: #fff; color: #dc3545; border-color: #dee2e6;
-    }
-    .btn-delete:hover { background: #fee2e2; border-color: #dc3545; }
-
     /* ── Meta footer ── */
     .meta-footer {
         font-size: 11px; color: #9ca3af;
@@ -313,13 +241,13 @@
         </a>
         <form action="{{ route('kelas.destroy', $kelas->id) }}" method="POST" class="d-inline">
             @csrf @method('DELETE')
-            <button type="submit" class="btn-action btn-delete"
+            <button type="submit" class="btn-action danger"
                     onclick="return confirm('Yakin ingin menghapus kelas {{ $kelas->kode_kelas }}?')">
                 <i class="bi bi-trash"></i> Hapus
             </button>
         </form>
         @endif
-        <a href="{{ route('kelas.index') }}" class="btn-action btn-back">
+        <a href="{{ route('kelas.index') }}" class="btn-action">
             <i class="bi bi-arrow-left"></i> Kembali
         </a>
     </div>
@@ -597,9 +525,8 @@
                     <td style="font-size:12px">{{ $krs->mahasiswa->semester ?? '—' }}</td>
                     <td>
                         @php $st = $krs->status ?? 'Diajukan'; @endphp
-                        <span style="font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px;
-                            background:{{ $st === 'Disetujui' ? '#dcfce7' : ($st === 'Ditolak' ? '#fee2e2' : '#fef3c7') }};
-                            color:{{ $st === 'Disetujui' ? '#166534' : ($st === 'Ditolak' ? '#991b1b' : '#92400e') }}">
+                        <span class="badge-pill
+                            {{ $st === 'Disetujui' ? 'badge-Active' : ($st === 'Ditolak' ? 'badge-Inactive' : 'badge-Cuti') }}">
                             ● {{ $st }}
                         </span>
                     </td>

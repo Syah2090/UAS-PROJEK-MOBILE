@@ -2,19 +2,8 @@
 
 @section('title', 'Detail Pengumpulan Tugas')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ strtolower(auth()->user()->role) === 'mahasiswa' ? route('pengumpulan-tugas.mahasiswa') : route('pengumpulan-tugas.index') }}" class="nav-link-item {{ request()->routeIs('pengumpulan-tugas.*') ? 'active' : '' }}">
-        <i class="bi bi-upload"></i> Pengumpulan
-    </a>
-@endsection
-
 @push('styles')
 <style>
-    .detail-card { background:#fff;border:1px solid #e9ecef;border-radius:16px;overflow:hidden;margin-bottom:16px; }
-    .detail-card-header { padding:14px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:10px; }
     .detail-card-icon { width:32px;height:32px;border-radius:9px;background:#dbeafe;display:flex;align-items:center;justify-content:center; }
     .detail-card-icon i { color:#1d4ed8;font-size:14px; }
     .detail-card-title { font-size:13px;font-weight:600;color:#212529; }
@@ -22,19 +11,18 @@
     .detail-row:last-child { border-bottom:none; }
     .detail-label { width:150px;flex-shrink:0;color:#6c757d;font-weight:500; }
     .detail-val { color:#212529;flex:1; }
-    .badge-pill { font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;display:inline-flex;align-items:center;gap:4px; }
     .badge-tepat { background:#dcfce7;color:#166534; }
     .badge-terlambat { background:#fee2e2;color:#991b1b; }
-    .btn-action { display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid #dee2e6;background:#fff;color:#495057;transition:all .15s;cursor:pointer; }
-    .btn-action:hover { background:#dbeafe;border-color:#1d4ed8;color:#1d4ed8; }
-    .btn-action.primary { background:#1d4ed8;color:#fff;border-color:#1d4ed8; }
-    .btn-action.primary:hover { background:#1e40af;color:#fff; }
-    .btn-action.danger { color:#dc3545; }
-    .btn-action.danger:hover { background:#fee2e2;border-color:#dc3545;color:#dc3545; }
 </style>
 @endpush
 
 @section('content')
+
+@if($errors->has('file'))
+<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:11px 16px;font-size:13px;color:#991b1b;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+    <i class="bi bi-exclamation-triangle-fill"></i> {{ $errors->first('file') }}
+</div>
+@endif
 
 @php $isTepat = $pengumpulan_tugas->status === 'Tepat_waktu'; @endphp
 
@@ -108,7 +96,7 @@
                 <span class="detail-label">File Tugas</span>
                 <span class="detail-val">
                     @if($pengumpulan_tugas->file_tugas)
-                    <a href="{{ Storage::url($pengumpulan_tugas->file_tugas) }}" target="_blank" class="btn-action" style="font-size:12px;padding:6px 12px;">
+                    <a href="{{ route(strtolower(auth()->user()->role) === 'mahasiswa' ? 'pengumpulan-tugas.download.mahasiswa' : 'pengumpulan-tugas.download', $pengumpulan_tugas->id) }}" class="btn-action" style="font-size:12px;padding:6px 12px;">
                         <i class="bi bi-download"></i> Download
                     </a>
                     @else

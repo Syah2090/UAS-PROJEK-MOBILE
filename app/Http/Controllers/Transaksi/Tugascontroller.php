@@ -11,18 +11,34 @@ use Illuminate\Http\Request;
 
 class TugasController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
 
         $tugasQuery = Tugas::with(['kelas.mataKuliah', 'kelas.dosen']);
 
-        if ($user->role === 'dosen') {
+        if (strtolower($user->role) === 'dosen') {
             $dosen = Dosen::where('user_id', $user->id)->firstOrFail();
             $tugasQuery->whereHas('kelas', fn($q) => $q->where('dosen_id', $dosen->id));
         }
 
+        if ($request->filled('semester')) {
+            $tugasQuery->whereHas('kelas.mataKuliah', function ($q) use ($request) {
+                $q->where('semester', $request->semester);
+            });
+        }
+
+        if ($request->filled('mahasiswa_nim')) {
+            $tugasQuery->whereHas('kelas.krs', function ($q) use ($request) {
+                $q->where('mahasiswa_nim', $request->mahasiswa_nim);
+            });
+        }
+
         $tugas = $tugasQuery->orderByDesc('tgl_diberikan')->get();
+
+        $semester = $request->input('semester');
+        $semesters = \App\Models\Master\MataKuliah::select('semester')->distinct()->pluck('semester')->sort()->values();
+        $mahasiswaList = Mahasiswa::orderBy('nama')->get();
 
         $stats = [
             'total'   => $tugas->count(),
@@ -30,14 +46,14 @@ class TugasController extends Controller
             'selesai' => $tugas->filter(fn($t) => now()->gte($t->tgl_deadline))->count(),
         ];
 
-        return view('transaksi.tugas.index', compact('tugas', 'stats'));
+        return view('transaksi.tugas.index', compact('tugas', 'stats', 'semester', 'semesters', 'mahasiswaList'));
     }
 
     public function create()
     {
         $user  = auth()->user();
 
-        if ($user->role === 'dosen') {
+        if (strtolower($user->role) === 'dosen') {
             $dosen  = Dosen::where('user_id', $user->id)->firstOrFail();
             $kelass = Kelas::with(['mataKuliah', 'dosen'])
                            ->where('dosen_id', $dosen->id)
@@ -77,7 +93,7 @@ class TugasController extends Controller
     {
         $user = auth()->user();
 
-        if ($user->role === 'dosen') {
+        if (strtolower($user->role) === 'dosen') {
             $dosen  = Dosen::where('user_id', $user->id)->firstOrFail();
             $kelass = Kelas::with(['mataKuliah', 'dosen'])
                            ->where('dosen_id', $dosen->id)

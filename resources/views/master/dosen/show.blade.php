@@ -4,39 +4,6 @@
 
 @php $isAdmin = auth()->user()->isAdmin(); @endphp
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-    @if($isAdmin)
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
     .profile-card {
@@ -52,22 +19,13 @@
     }
     .profile-name  { font-size: 18px; font-weight: 700; color: #212529; margin-bottom: 4px; }
     .profile-email { font-size: 13px; color: #6c757d; margin-bottom: 12px; }
-    .badge-pill {
-        font-size: 12px; font-weight: 500; padding: 4px 14px;
-        border-radius: 100px; display: inline-flex; align-items: center; gap: 4px;
-    }
     .badge-green { background: #dcfce7; color: #166534; }
     .badge-gray  { background: #f1f5f9; color: #64748b; }
     .badge-blue  { background: #dbeafe; color: #1e40af; }
     .info-divider { border: none; border-top: 1px solid #f0f0f0; margin: 20px 0; }
     .info-item { text-align: left; margin-bottom: 14px; }
     .info-item:last-child { margin-bottom: 0; }
-    .info-item-label {
-        font-size: 10px; font-weight: 700; text-transform: uppercase;
-        letter-spacing: .06em; color: #9ca3af; margin-bottom: 4px;
-    }
-    .info-item-value { font-size: 13px; font-weight: 600; color: #212529; }
-    .info-item-sub   { font-size: 11px; color: #6c757d; margin-top: 2px; }
+    .info-item-sub { font-size: 11px; color: #6c757d; margin-top: 2px; }
     .nidn-val { font-family: monospace; font-size: 14px; }
     .btn-toggle-aktif {
         width: 100%; border: 1px solid #dee2e6; background: #fff;
@@ -85,13 +43,7 @@
         justify-content: center; gap: 6px;
     }
     .btn-toggle-nonaktif:hover { background: #1e40af; }
-    .detail-card {
-        background: #fff; border: 1px solid #e9ecef; border-radius: 16px; overflow: hidden;
-    }
-    .detail-card-header {
-        padding: 16px 20px; border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; justify-content: space-between;
-    }
+    .detail-card-header { justify-content: space-between; }
     .detail-card-title { font-weight: 600; font-size: 14px; color: #212529; }
     .detail-card table { width: 100%; border-collapse: collapse; }
     .detail-card thead tr { background: #f8fafc; border-bottom: 1px solid #e9ecef; }
@@ -107,15 +59,6 @@
     .detail-card tbody tr:hover { background: #f8fafc; }
     .mk-name  { font-size: 13px; font-weight: 500; color: #212529; }
     .mk-kode  { font-size: 11px; color: #6c757d; margin-top: 2px; }
-    .empty-state { padding: 40px 20px; text-align: center; color: #9ca3af; }
-    .empty-state i { font-size: 32px; display: block; margin-bottom: 10px; opacity: .4; }
-    .btn-back {
-        border: 1px solid #dee2e6; background: #fff; color: #6c757d;
-        border-radius: 8px; padding: 8px 16px; font-size: 13px;
-        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-        transition: background .15s;
-    }
-    .btn-back:hover { background: #f8fafc; color: #212529; }
     .btn-edit {
         background: #1d4ed8; color: #fff; border: none; border-radius: 8px;
         padding: 8px 16px; font-size: 13px; font-weight: 500;
@@ -170,21 +113,21 @@
             <hr class="info-divider">
 
             <div class="info-item">
-                <div class="info-item-label">NIDN</div>
-                <div class="info-item-value nidn-val">{{ $dosen->nidn }}</div>
+                <div class="info-label">NIDN</div>
+                <div class="info-val nidn-val">{{ $dosen->nidn }}</div>
             </div>
             <div class="info-item">
-                <div class="info-item-label">Program Studi</div>
-                <div class="info-item-value">{{ $dosen->programStudi->nama ?? '-' }}</div>
+                <div class="info-label">Program Studi</div>
+                <div class="info-val">{{ $dosen->programStudi->nama ?? '-' }}</div>
                 <div class="info-item-sub">{{ $dosen->programStudi->jenjang ?? '' }}</div>
             </div>
             <div class="info-item">
-                <div class="info-item-label">Jabatan</div>
-                <div class="info-item-value">{{ $dosen->jabatan ?? '—' }}</div>
+                <div class="info-label">Jabatan</div>
+                <div class="info-val">{{ $dosen->jabatan ?? '—' }}</div>
             </div>
             <div class="info-item">
-                <div class="info-item-label">Terdaftar</div>
-                <div class="info-item-value">{{ $dosen->created_at->format('d M Y') }}</div>
+                <div class="info-label">Terdaftar</div>
+                <div class="info-val">{{ $dosen->created_at->format('d M Y') }}</div>
             </div>
 
             @if($isAdmin)

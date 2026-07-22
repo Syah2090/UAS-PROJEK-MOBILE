@@ -14,11 +14,23 @@ use App\Models\Transaksi\Kehadiran;
 use App\Models\Transaksi\Tugas;
 use App\Models\Transaksi\Nilai;
 use App\Models\Transaksi\PengumpulanTugas;
+use App\Models\Transaksi\Kelayakan;
+use App\Models\DashboardSetting;
+use App\Services\FuzzyKelayakan;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        // ── Load dashboard settings ─────────────────────────────────────
+        $settings = DashboardSetting::getAll();
+        $defaultKeys = DashboardSetting::getDefaultKeys();
+        foreach ($defaultKeys as $key => $label) {
+            if (!isset($settings[$key])) {
+                $settings[$key] = true;
+            }
+        }
+
         // ── Master Stats ──────────────────────────────────────────
         $stats = [
             'mahasiswa'       => Mahasiswa::count(),
@@ -164,14 +176,39 @@ class DashboardController extends Controller
                     'sks_pct'     => $totalSks > 0 ? round($sksLulus / $totalSks * 100) : 0,
                 ];
 
-                // ── Status kelayakan ambil semester depan (aturan if sederhana) ──
-                $totalTidakLulus = $nilaiSaya->where('status', 'Tidak Lulus')->count();
-                if ($nilai_stats_saya['ipk'] >= 2.75 && $nilai_stats_saya['sks_pct'] >= 80 && $totalTidakLulus === 0) {
-                    $stats['semester_depan'] = 'Bisa ambil semester depan';
-                } elseif ($nilai_stats_saya['ipk'] >= 2.0 && $nilai_stats_saya['sks_pct'] >= 60) {
-                    $stats['semester_depan'] = 'Perlu konsultasi akademik';
+                // ── Status kelayakan ambil semester depan ──
+                // Cek keputusan dosen dulu — jika sudah ada, pakai itu
+                $kelayakan = Kelayakan::where('mahasiswa_nim', $mahasiswa->nim)
+                    ->where('semester', $mahasiswa->semester)
+                    ->first();
+
+                if ($kelayakan && $kelayakan->keputusan) {
+                    if ($kelayakan->keputusan === 'Lulus') {
+                        $stats['semester_depan'] = 'Lulus — Bisa ambil semester depan';
+                    } elseif ($kelayakan->keputusan === 'Konsultasi') {
+                        $stats['semester_depan'] = 'Konsultasi — Perlu konsultasi akademik';
+                    } else {
+                        $stats['semester_depan'] = 'Tidak Lulus — Tinggal semester sekarang';
+                    }
+                    $stats['semester_depan_dosen'] = true;
                 } else {
-                    $stats['semester_depan'] = 'Tidak boleh ambil semester depan';
+                    // Fallback: fuzzy logic
+                    $totalTidakLulus = $nilaiSaya->where('status', 'Tidak Lulus')->count();
+                    $fuzzy = new FuzzyKelayakan();
+                    $hasilFuzzy = $fuzzy->hitung(
+                        $nilai_stats_saya['ipk'],
+                        $nilai_stats_saya['sks_pct'],
+                        $totalTidakLulus
+                    );
+
+                    if ($hasilFuzzy['rekomendasi'] === 'Lulus') {
+                        $stats['semester_depan'] = 'Bisa ambil semester depan';
+                    } elseif ($hasilFuzzy['rekomendasi'] === 'Konsultasi') {
+                        $stats['semester_depan'] = 'Perlu konsultasi akademik';
+                    } else {
+                        $stats['semester_depan'] = 'Tidak boleh ambil semester depan';
+                    }
+                    $stats['semester_depan_dosen'] = false;
                 }
 
                 // ── Distribusi Nilai Saya ─────────────────────────────
@@ -223,8 +260,9 @@ class DashboardController extends Controller
             'distribusi_nilai',
             'kehadiran_stats_saya',
             'tugas_deadline_saya',
-            'distribusi_nilai_saya',   // baru
-            'nilai_stats_saya'         // baru
+            'distribusi_nilai_saya',
+            'nilai_stats_saya',
+            'settings'
         ));
     }
 }

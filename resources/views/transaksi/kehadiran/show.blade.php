@@ -1,27 +1,10 @@
 @extends('layouts.siakad')
 @section('title', 'Detail Absensi')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('kehadiran.index') }}" class="nav-link-item active">
-        <i class="bi bi-calendar-check"></i> Kehadiran
-    </a>
-    @if(auth()->user()->role === 'admin')
-    <a href="{{ route('users.index') }}" class="nav-link-item">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .detail-card { background:#fff; border:1px solid #e9ecef; border-radius:16px; overflow:hidden; margin-bottom:16px; }
-    .detail-card-header { padding:14px 20px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:10px; }
     .detail-card-icon { width:32px; height:32px; border-radius:9px; background:#dbeafe; display:flex; align-items:center; justify-content:center; }
     .detail-card-icon i { color:#1d4ed8; font-size:14px; }
-    .detail-card-title { font-size:13px; font-weight:600; color:#212529; }
 
     .rekap-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:16px 20px; }
     .rekap-box { border-radius:10px; padding:12px 14px; text-align:center; }
@@ -43,13 +26,6 @@
     .bs-Izin  { background:#dbeafe; color:#1e40af; }
     .bs-Sakit { background:#fef3c7; color:#92400e; }
     .bs-Alpha { background:#fee2e2; color:#991b1b; }
-
-    .btn-act { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:9px; font-size:13px; text-decoration:none; border:1px solid #dee2e6; background:#fff; color:#495057; transition:all .15s; cursor:pointer; }
-    .btn-act:hover { background:#dbeafe; border-color:#1d4ed8; color:#1d4ed8; }
-    .btn-act.primary { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
-    .btn-act.primary:hover { background:#1e40af; color:#fff; }
-    .btn-act.danger { color:#dc3545; }
-    .btn-act.danger:hover { background:#fee2e2; border-color:#dc3545; }
 </style>
 @endpush
 
@@ -58,8 +34,8 @@
 {{-- Header --}}
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
     <div class="d-flex align-items-center gap-3">
-        <div style="width:42px;height:42px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center">
-            <i class="bi bi-calendar-check-fill" style="font-size:20px;color:#1d4ed8"></i>
+        <div class="icon-wrap">
+            <i class="bi bi-calendar-check-fill"></i>
         </div>
         <div>
             <h5 class="fw-semibold mb-0">Detail Absensi</h5>
@@ -71,13 +47,13 @@
     </div>
     <div class="d-flex gap-2">
         <a href="{{ route('kehadiran.create', ['kelas_id' => $kelas->id, 'tanggal' => $tanggal]) }}"
-           class="btn-act primary">
+           class="btn-action primary">
             <i class="bi bi-pencil"></i> Edit Absensi
         </a>
-        <a href="{{ route('kehadiran.rekap', $kelas->id) }}" class="btn-act">
+        <a href="{{ route('kehadiran.rekap', $kelas->id) }}" class="btn-action">
             <i class="bi bi-bar-chart"></i> Rekap
         </a>
-        <a href="{{ route('kehadiran.index') }}" class="btn-act">
+        <a href="{{ route('kehadiran.index') }}" class="btn-action">
             <i class="bi bi-arrow-left"></i> Kembali
         </a>
     </div>

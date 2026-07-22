@@ -1,65 +1,10 @@
-@extends('layouts.siakad')
+﻿@extends('layouts.siakad')
 
 @section('title', 'Edit KRS')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-    <a href="{{ route('krs.index') }}"
-       class="nav-link-item {{ request()->routeIs('krs.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-check"></i> KRS
-    </a>
-    @if(auth()->user()->role === 'admin')
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    /* ── Card Shell ── */
-    .form-card {
-        background: #fff;
-        border: 1px solid #e9ecef;
-        border-radius: 16px;
-        overflow: hidden;
-        margin-bottom: 16px;
-    }
-    .form-card-header {
-        padding: 16px 20px;
-        border-bottom: 1px solid #f0f0f0;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
+    /* ── Form card icon ── */
     .form-card-icon {
         width: 34px; height: 34px;
         border-radius: 10px;
@@ -68,7 +13,6 @@
     }
     .form-card-icon i { color: #1d4ed8; font-size: 15px; }
     .form-card-title { font-size: 14px; font-weight: 600; color: #212529; }
-    .form-card-body { padding: 20px; }
 
     /* ── Form Elements ── */
     .form-row {
@@ -120,7 +64,7 @@
     /* Custom select arrow */
     .select-wrapper { position: relative; }
     .select-wrapper::after {
-        content: '\F282'; /* bi-chevron-down */
+        content: '\F282';
         font-family: "bootstrap-icons";
         position: absolute;
         right: 12px; top: 50%;
@@ -164,36 +108,6 @@
         width: 110px;
     }
     .preview-val { color: #212529; font-weight: 500; }
-
-    /* ── Buttons ── */
-    .btn-action {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 8px 16px; border-radius: 9px; font-size: 13px;
-        text-decoration: none; border: 1px solid #dee2e6;
-        background: #fff; color: #495057;
-        transition: all .15s; cursor: pointer;
-    }
-    .btn-action:hover { background: #dbeafe; border-color: #1d4ed8; color: #1d4ed8; }
-    .btn-action.primary {
-        background: #1d4ed8; color: #fff; border-color: #1d4ed8;
-    }
-    .btn-action.primary:hover { background: #1e40af; color: #fff; }
-    .btn-action.danger { color: #dc3545; }
-    .btn-action.danger:hover { background: #fee2e2; border-color: #dc3545; color: #dc3545; }
-
-    /* ── Alert ── */
-    .alert-error {
-        background: #fff5f5;
-        border: 1px solid #fecaca;
-        border-radius: 10px;
-        padding: 12px 16px;
-        font-size: 13px;
-        color: #991b1b;
-        margin-bottom: 16px;
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-    }
 </style>
 @endpush
 
@@ -202,8 +116,8 @@
 {{-- Header --}}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div class="d-flex align-items-center gap-3">
-        <div style="width:42px;height:42px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center">
-            <i class="bi bi-pencil-square" style="font-size:20px;color:#1d4ed8"></i>
+        <div class="icon-wrap">
+            <i class="bi bi-pencil-square"></i>
         </div>
         <div>
             <h5 class="fw-semibold mb-0">Edit KRS #{{ $krs->id }}</h5>
@@ -415,10 +329,10 @@
 
             {{-- Action Buttons --}}
             <div class="d-flex gap-2">
-                <button type="submit" class="btn-action primary flex-grow-1 justify-content-center">
+                <button type="submit" class="btn-submit flex-grow-1 justify-content-center">
                     <i class="bi bi-check-lg"></i> Simpan Perubahan
                 </button>
-                <a href="{{ route('krs.show', $krs->id) }}" class="btn-action">
+                <a href="{{ route('krs.show', $krs->id) }}" class="btn-cancel">
                     <i class="bi bi-x-lg"></i> Batal
                 </a>
             </div>

@@ -18,6 +18,7 @@ class Tugas extends Model
         'tgl_diberikan',
         'tgl_deadline',
         'bobot_nilai',
+        'lampiran',
     ];
 
     protected $casts = [

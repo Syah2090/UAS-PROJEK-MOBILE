@@ -2,24 +2,8 @@
 
 @section('title', 'Detail Tugas')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('tugas.index') }}" class="nav-link-item {{ request()->routeIs('tugas.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-text"></i> Tugas
-    </a>
-    @if(strtolower(auth()->user()->role) === 'admin')
-    <a href="{{ route('users.index') }}" class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .detail-card { background:#fff;border:1px solid #e9ecef;border-radius:16px;overflow:hidden;margin-bottom:16px; }
-    .detail-card-header { padding:14px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:10px; }
     .detail-card-icon { width:32px;height:32px;border-radius:9px;background:#dbeafe;display:flex;align-items:center;justify-content:center; }
     .detail-card-icon i { color:#1d4ed8;font-size:14px; }
     .detail-card-title { font-size:13px;font-weight:600;color:#212529; }
@@ -27,15 +11,8 @@
     .detail-row:last-child { border-bottom:none; }
     .detail-label { width:150px;flex-shrink:0;color:#6c757d;font-weight:500; }
     .detail-val { color:#212529;flex:1; }
-    .badge-pill { font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;display:inline-flex;align-items:center;gap:4px; }
     .badge-aktif { background:#dcfce7;color:#166534; }
     .badge-selesai { background:#f1f5f9;color:#64748b; }
-    .btn-action { display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid #dee2e6;background:#fff;color:#495057;transition:all .15s;cursor:pointer; }
-    .btn-action:hover { background:#dbeafe;border-color:#1d4ed8;color:#1d4ed8; }
-    .btn-action.primary { background:#1d4ed8;color:#fff;border-color:#1d4ed8; }
-    .btn-action.primary:hover { background:#1e40af;color:#fff; }
-    .btn-action.danger { color:#dc3545; }
-    .btn-action.danger:hover { background:#fee2e2;border-color:#dc3545;color:#dc3545; }
 </style>
 @endpush
 
@@ -113,7 +90,7 @@
                     {{ $tugas->tgl_deadline->format('d M Y, H:i') }}
                     @if($isAktif)
                     <span style="font-size:11px;color:#dc2626;margin-left:6px">
-                        ({{ now()->diffInDays($tugas->tgl_deadline) }} hari lagi)
+                        ({{ (int) now()->diffInDays($tugas->tgl_deadline) }} hari lagi)
                     </span>
                     @endif
                 </span>

@@ -4,22 +4,6 @@
 
 @push('styles')
 <style>
-    .icon-wrap {
-        width: 42px; height: 42px; background: #dbeafe;
-        border-radius: 12px; display: flex;
-        align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 20px; color: #1d4ed8; }
-
-    .stat-card {
-        background: #fff; border: 1px solid #e9ecef;
-        border-radius: 16px; padding: 18px 20px;
-    }
-    .stat-label { font-size: 11px; font-weight: 500; text-transform: uppercase;
-        letter-spacing: .06em; color: #6c757d; margin-bottom: 6px; }
-    .stat-value { font-size: 24px; font-weight: 600; color: #212529; }
-    .stat-sub   { font-size: 11px; margin-top: 4px; color: #6c757d; }
-
     .tbl-wrap {
         background: #fff; border: 1px solid #e9ecef;
         border-radius: 16px; overflow: hidden;
@@ -39,11 +23,6 @@
     .tbl-wrap tbody tr:last-child td { border-bottom: none; }
     .tbl-wrap tbody tr:hover td { background: #f8fafc; }
 
-    .badge-pill {
-        font-size: 11px; font-weight: 500;
-        padding: 3px 10px; border-radius: 100px;
-        display: inline-flex; align-items: center; gap: 4px;
-    }
     .badge-aktif   { background: #dcfce7; color: #166534; }
     .badge-selesai { background: #f1f5f9; color: #64748b; }
     .badge-mepet   { background: #fee2e2; color: #991b1b; }
@@ -54,13 +33,6 @@
         display: flex; align-items: center; gap: 10px;
         font-size: 13px; color: #1e40af; margin-bottom: 20px;
     }
-
-    .empty-state {
-        background: #fff; border: 1px solid #e9ecef;
-        border-radius: 16px; padding: 60px 20px;
-        text-align: center; color: #9ca3af;
-    }
-    .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: .4; }
 </style>
 @endpush
 

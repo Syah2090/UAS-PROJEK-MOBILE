@@ -8,30 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('krs', function (Blueprint $table) {
-            // 1. drop foreign key yang menempel di index ini
-            $table->dropForeign('krs_kelas_id_foreign');
-
-            // 2. baru bisa drop index-nya
-            $table->dropUnique('krs_mahasiswa_id_kelas_id_unique');
-
-            // 3. buat ulang foreign key (pakai index composite yang benar)
-            $table->foreign('kelas_id')
-                  ->references('id')
-                  ->on('kelas')
-                  ->onDelete('cascade');
-        });
+        // No longer needed — KRS create migration already uses correct schema
     }
 
     public function down(): void
     {
-        Schema::table('krs', function (Blueprint $table) {
-            $table->dropForeign(['kelas_id']);
-            $table->unique('kelas_id', 'krs_mahasiswa_id_kelas_id_unique');
-            $table->foreign('kelas_id')
-                  ->references('id')
-                  ->on('kelas')
-                  ->onDelete('cascade');
-        });
+        //
     }
 };

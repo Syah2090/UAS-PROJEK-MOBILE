@@ -2,59 +2,14 @@
 
 @section('title', 'Tambah Tugas')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('tugas.index') }}" class="nav-link-item {{ request()->routeIs('tugas.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-text"></i> Tugas
-    </a>
-    @if(strtolower(auth()->user()->role) === 'admin')
-    <a href="{{ route('users.index') }}" class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .form-card {
-        background: #fff; border: 1px solid #e9ecef; border-radius: 16px; overflow: hidden;
-    }
-    .form-card-header {
-        padding: 16px 24px; border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; gap: 10px;
-    }
     .form-card-icon {
         width: 34px; height: 34px; border-radius: 10px;
         background: #dbeafe; display: flex; align-items: center; justify-content: center;
     }
     .form-card-icon i { color: #1d4ed8; font-size: 15px; }
-    .form-card-title { font-size: 14px; font-weight: 600; color: #212529; }
-    .form-card-body { padding: 24px; }
-
-    .form-label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
-    .form-control, .form-select {
-        border-radius: 10px; border: 1px solid #dee2e6; font-size: 13px;
-        padding: 10px 14px; transition: border-color .15s, box-shadow .15s;
-    }
-    .form-control:focus, .form-select:focus {
-        border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.1);
-    }
     .form-text { font-size: 11px; color: #9ca3af; margin-top: 4px; }
-
-    .btn-submit {
-        background: #1d4ed8; color: #fff; border: none; border-radius: 10px;
-        padding: 11px 28px; font-size: 14px; font-weight: 500; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 8px; transition: background .15s;
-    }
-    .btn-submit:hover { background: #1e40af; }
-    .btn-cancel {
-        background: #fff; color: #6c757d; border: 1px solid #dee2e6; border-radius: 10px;
-        padding: 11px 24px; font-size: 14px; font-weight: 500; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: all .15s;
-    }
-    .btn-cancel:hover { background: #f8fafc; color: #495057; }
 </style>
 @endpush
 

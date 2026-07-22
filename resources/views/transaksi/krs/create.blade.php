@@ -4,57 +4,8 @@
 
 @php $isMahasiswa = $isMahasiswa ?? false; @endphp
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-    <a href="{{ route('krs.index') }}"
-       class="nav-link-item {{ request()->routeIs('krs.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-check"></i> KRS
-    </a>
-    @if(auth()->user()->role === 'admin')
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .form-card {
-        background: #fff; border: 1px solid #e9ecef;
-        border-radius: 16px; overflow: hidden; margin-bottom: 16px;
-    }
-    .form-card-header {
-        padding: 16px 20px; border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; gap: 10px;
-    }
     .form-card-icon {
         width: 34px; height: 34px; border-radius: 10px;
         background: #dbeafe; display: flex;
@@ -62,8 +13,6 @@
     }
     .form-card-icon i { color: #1d4ed8; font-size: 15px; }
     .form-card-title { font-size: 14px; font-weight: 600; color: #212529; }
-    .form-card-body { padding: 20px; }
-
     .form-label-custom {
         font-size: 12px; font-weight: 600; color: #374151;
         text-transform: uppercase; letter-spacing: .04em;
@@ -81,6 +30,64 @@
     .form-control-custom.is-invalid { border-color: #dc3545; }
     .invalid-msg { font-size: 12px; color: #dc3545; margin-top: 4px; }
 
+    .section-card {
+        background: #fff; border-radius: 12px;
+        border: 1px solid #e5e7eb; margin-bottom: 16px;
+        overflow: hidden;
+    }
+    .section-header {
+        padding: 14px 18px; font-size: 14px; font-weight: 600;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .section-header-warn { background: #fef3c7; color: #92400e; border-bottom: 1px solid #fde68a; }
+    .section-header-info { background: #dbeafe; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    .section-body { padding: 0; }
+
+    .mk-item {
+        display: flex; align-items: center; padding: 12px 18px;
+        border-bottom: 1px solid #f3f4f6; gap: 12px;
+        transition: background .1s;
+    }
+    .mk-item:last-child { border-bottom: none; }
+    .mk-item:hover { background: #f9fafb; }
+
+    .mk-item input[type="checkbox"] {
+        width: 18px; height: 18px; accent-color: #1d4ed8; flex-shrink: 0; cursor: pointer;
+    }
+    .mk-item input[type="checkbox"]:disabled {
+        accent-color: #9ca3af; cursor: not-allowed;
+    }
+    .mk-item.locked { opacity: .7; background: #fef2f2; }
+    .mk-item.locked input[type="checkbox"] { accent-color: #dc3545; cursor: not-allowed; }
+
+    .mk-info { flex: 1; min-width: 0; }
+    .mk-nama { font-size: 13px; font-weight: 600; color: #1f2937; }
+    .mk-sub { font-size: 11px; color: #6b7280; margin-top: 1px; }
+    .mk-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .badge-sm {
+        font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500;
+    }
+    .badge-sks { background: #e0e7ff; color: #3730a3; }
+    .badge-jadwal { background: #dbeafe; color: #1e40af; }
+    .badge-ulang { background: #fee2e2; color: #991b1b; }
+    .badge-locked { background: #fee2e2; color: #991b1b; }
+
+    .mk-right { text-align: right; flex-shrink: 0; }
+    .mk-sks { font-size: 13px; font-weight: 600; color: #1d4ed8; }
+
+    .lock-reason {
+        font-size: 11px; color: #dc3545; font-style: italic; margin-top: 2px;
+    }
+
+    .sks-summary {
+        padding: 12px 18px; background: #f8fafc; border-top: 1px solid #e5e7eb;
+        font-size: 12px; color: #374151; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px;
+    }
+    .sks-summary strong { color: #1d4ed8; }
+    .sks-over { color: #dc3545; font-weight: 600; }
+
+    .empty-msg { padding: 20px; text-align: center; color: #9ca3af; font-size: 13px; }
+
     .status-toggle { display: flex; gap: 8px; }
     .status-option { flex: 1; }
     .status-option input { display: none; }
@@ -93,60 +100,41 @@
     .status-option input:checked + label {
         border-color: #1d4ed8; background: #dbeafe; color: #1d4ed8; font-weight: 500;
     }
-
-    .btn-save {
-        background: #1d4ed8; color: #fff; border: none;
-        border-radius: 10px; padding: 10px 28px;
-        font-size: 14px; font-weight: 500;
-        display: inline-flex; align-items: center; gap: 7px;
-        transition: background .15s; cursor: pointer;
-    }
-    .btn-save:hover { background: #1e40af; }
-    .btn-cancel {
-        background: #fff; color: #6c757d;
-        border: 1px solid #dee2e6; border-radius: 10px;
-        padding: 10px 20px; font-size: 14px;
-        display: inline-flex; align-items: center; gap: 7px;
-        text-decoration: none; transition: background .15s;
-    }
-    .btn-cancel:hover { background: #f8fafc; color: #495057; }
 </style>
 @endpush
 
 @section('content')
 
-{{-- Header --}}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div class="d-flex align-items-center gap-3">
-        <div style="width:42px;height:42px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center">
-            <i class="bi bi-journal-plus" style="font-size:20px;color:#1d4ed8"></i>
+        <div class="icon-wrap">
+            <i class="bi bi-journal-plus"></i>
         </div>
         <div>
             <h5 class="fw-semibold mb-0">Tambah KRS</h5>
             <p class="text-muted mb-0" style="font-size:13px">Daftarkan mahasiswa ke kelas</p>
         </div>
     </div>
-    <a href="{{ strtolower(trim(auth()->user()->role ?? '')) === 'mahasiswa' ? route('krs.mahasiswa') : route('krs.index') }}" class="btn-cancel">
+    <a href="{{ $isMahasiswa ? route('krs.mahasiswa') : route('krs.index') }}" class="btn-cancel">
         <i class="bi bi-arrow-left"></i> Kembali
     </a>
 </div>
 
-<form action="{{ route('krs.store') }}" method="POST">
+<form action="{{ route('krs.store') }}" method="POST" id="krsForm">
 @csrf
 
 <div class="row g-3">
     <div class="col-lg-8">
 
-        {{-- Mahasiswa & Kelas --}}
-        <div class="form-card">
-            <div class="form-card-header">
+        <div class="section-card">
+            <div class="section-header">
                 <div class="form-card-icon"><i class="bi bi-people"></i></div>
                 <div>
                     <div class="form-card-title">Data Pendaftaran</div>
-                    <div style="font-size:12px;color:#6c757d">Pilih mahasiswa dan kelas yang dituju</div>
+                    <div style="font-size:12px;color:#6c757d">Informasi mahasiswa dan tanggal pendaftaran</div>
                 </div>
             </div>
-            <div class="form-card-body">
+            <div class="section-body" style="padding:16px 18px">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label-custom">Mahasiswa <span class="text-danger">*</span></label>
@@ -172,23 +160,6 @@
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label-custom">Kelas <span class="text-danger">*</span></label>
-                        <select name="kelas_id"
-                                class="form-control-custom {{ $errors->has('kelas_id') ? 'is-invalid' : '' }}">
-                            <option value="">— Pilih Kelas —</option>
-                            @foreach($kelas as $k)
-                                <option value="{{ $k->id }}"
-                                    {{ old('kelas_id') == $k->id ? 'selected' : '' }}>
-                                    {{ $k->kode_kelas }} — {{ $k->mataKuliah->nama_mk ?? '—' }}
-                                    ({{ $k->hari }}, {{ \Carbon\Carbon::parse($k->jam_mulai)->format('H:i') }})
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('kelas_id')
-                            <div class="invalid-msg"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="col-md-6">
                         <label class="form-label-custom">Tanggal Daftar <span class="text-danger">*</span></label>
                         <input type="date" name="tgl_daftar"
                                class="form-control-custom {{ $errors->has('tgl_daftar') ? 'is-invalid' : '' }}"
@@ -197,50 +168,185 @@
                             <div class="invalid-msg"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
                         @enderror
                     </div>
+                    @if(!$isMahasiswa)
                     <div class="col-md-6">
                         <label class="form-label-custom">Status <span class="text-danger">*</span></label>
-                        @if($isMahasiswa)
-                            <input type="hidden" name="status" value="Inactive">
-                            <div class="form-control-custom" style="background:#f8fafc;border:1px solid #dee2e6;">
-                                Menunggu validasi dosen
+                        <div class="status-toggle">
+                            <div class="status-option">
+                                <input type="radio" name="status" id="st-active" value="Active"
+                                    {{ old('status', 'Active') == 'Active' ? 'checked' : '' }}>
+                                <label for="st-active">Aktif</label>
                             </div>
-                        @else
-                            <div class="status-toggle">
-                                <div class="status-option">
-                                    <input type="radio" name="status" id="st-active" value="Active"
-                                        {{ old('status', 'Active') == 'Active' ? 'checked' : '' }}>
-                                    <label for="st-active">● Aktif</label>
-                                </div>
-                                <div class="status-option">
-                                    <input type="radio" name="status" id="st-inactive" value="Inactive"
-                                        {{ old('status') == 'Inactive' ? 'checked' : '' }}>
-                                    <label for="st-inactive">● Tidak Aktif</label>
-                                </div>
+                            <div class="status-option">
+                                <input type="radio" name="status" id="st-inactive" value="Inactive"
+                                    {{ old('status') == 'Inactive' ? 'checked' : '' }}>
+                                <label for="st-inactive">Tidak Aktif</label>
                             </div>
-                        @endif
-                        @error('status')
-                            <div class="invalid-msg"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                        @enderror
+                        </div>
                     </div>
+                    @else
+                        <input type="hidden" name="status" value="Inactive">
+                    @endif
                 </div>
             </div>
         </div>
 
+        @if($isMahasiswa)
+
+        @if($mkGagal->count() > 0)
+        <div class="section-card">
+            <div class="section-header section-header-warn">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Wajib Diambil Kembali (Mengulang) — {{ $mkGagal->count() }} mata kuliah
+            </div>
+            <div class="section-body">
+                @foreach($mkGagal as $mk)
+                <div class="mk-item">
+                    <input type="checkbox" checked disabled
+                           name="mk_ulang[]" value="{{ $mk->id }}">
+                    <div class="mk-info">
+                        <div class="mk-nama">{{ $mk->nama_mk }}</div>
+                        <div class="mk-sub">{{ $mk->kode_mk }}</div>
+                        <div class="mk-badges">
+                            <span class="badge-sm badge-ulang"><i class="bi bi-arrow-repeat"></i> Mengulang</span>
+                            <span class="badge-sm badge-sks">{{ $mk->sks }} SKS</span>
+                        </div>
+                    </div>
+                    <div class="mk-right">
+                        <div class="mk-sks">{{ $mk->sks }} SKS</div>
+                    </div>
+                </div>
+                @endforeach
+                <div class="sks-summary">
+                    <span>Total SKS Wajib Ulang: <strong>{{ $sksUlang }} SKS</strong></span>
+                    @if($isEligibleForNext)
+                    <span>Batas Maks: <strong>{{ $maksSks }} SKS</strong></span>
+                    @endif
+                </div>
+            </div>
+        </div>
+        @endif
+
+        <div class="section-card">
+            <div class="section-header section-header-info">
+                <i class="bi bi-book"></i>
+                Mata Kuliah Semester {{ $nextSemester }} Baru
+                @if($isEligibleForNext && $mkGagal->count() > 0)
+                    <span style="font-size:11px;font-weight:400;margin-left:auto">Sisa kuota: <strong>{{ max(0, $maksSks - $sksUlang) }} SKS</strong></span>
+                @endif
+            </div>
+            <div class="section-body">
+                @if(!$isEligibleForNext)
+                <div style="padding:14px 18px;background:#fef2f2;border-bottom:1px solid #fecaca;font-size:12px;color:#991b1b">
+                    <i class="bi bi-shield-lock-fill me-1"></i>
+                    <strong>Anda belum memenuhi syarat untuk mengambil semester {{ $nextSemester }}.</strong>
+                    Selesaikan mata kuliah wajib ulang terlebih dahulu, lalu hubungi dosen untuk penilaian kelayakan.
+                </div>
+                @endif
+                @php $totalSksBaru = 0; @endphp
+                @forelse($kelasBaru as $k)
+                @php
+                    $isLocked = !$isEligibleForNext || isset($lockedMkIds[$k->mata_kuliah_id]);
+                    $lockReason = $lockedMkIds[$k->mata_kuliah_id] ?? (!$isEligibleForNext ? 'Belum memenuhi syarat kelayakan' : '');
+                    $remaining = max(0, $maksSks - $sksUlang - $totalSksBaru);
+                    $mkSks = $k->mataKuliah->sks ?? 0;
+                    $overQuota = $mkSks > $remaining;
+                @endphp
+                <div class="mk-item {{ $isLocked ? 'locked' : '' }}">
+                    @if($isLocked)
+                    <input type="checkbox" disabled name="kelas_id_disabled[]">
+                    @else
+                    <input type="checkbox" name="kelas_ids[]" value="{{ $k->id }}"
+                           class="kelas-check" data-sks="{{ $mkSks }}"
+                           {{ $overQuota ? 'disabled title="Melebihi kuota SKS"' : '' }}>
+                    @endif
+                    <div class="mk-info">
+                        <div class="mk-nama">{{ $k->mataKuliah->nama_mk ?? '—' }}</div>
+                        <div class="mk-sub">{{ $k->kode_kelas }} — {{ $k->dosen->nama ?? '—' }}</div>
+                        <div class="mk-badges">
+                            <span class="badge-sm badge-sks">{{ $mkSks }} SKS</span>
+                            <span class="badge-sm badge-jadwal">
+                                <i class="bi bi-clock"></i> {{ $k->hari }}, {{ \Carbon\Carbon::parse($k->jam_mulai)->format('H:i') }} – {{ \Carbon\Carbon::parse($k->jam_selesai)->format('H:i') }}
+                            </span>
+                            @if(!$isEligibleForNext)
+                                <span class="badge-sm badge-locked"><i class="bi bi-shield-lock-fill"></i> Tidak layak</span>
+                            @elseif($isLocked)
+                                <span class="badge-sm badge-locked"><i class="bi bi-lock-fill"></i> Prasyarat belum lulus</span>
+                            @endif
+                        </div>
+                        @if($isLocked && $lockReason)
+                        <div class="lock-reason"><i class="bi bi-info-circle"></i> {{ $lockReason }}</div>
+                        @endif
+                    </div>
+                    <div class="mk-right">
+                        <div class="mk-sks">{{ $mkSks }} SKS</div>
+                    </div>
+                </div>
+                @if(!$isLocked)
+                    @php $totalSksBaru += $mkSks; @endphp
+                @endif
+                @empty
+                <div class="empty-msg">
+                    <i class="bi bi-inbox"></i><br>
+                    Tidak ada mata kuliah tersedia untuk semester {{ $nextSemester }}
+                </div>
+                @endforelse
+                @if($isEligibleForNext)
+                <div class="sks-summary" id="sksSummary">
+                    <span>SKS Dipilih Baru: <strong id="sksDipilih">0</strong> SKS</span>
+                    <span>Total (Ulang + Baru): <strong id="sksTotal">{{ $sksUlang }}</strong> / {{ $maksSks }} SKS</span>
+                </div>
+                @endif
+            </div>
+        </div>
+
+        @else
+        <div class="section-card">
+            <div class="section-header">
+                <div class="form-card-icon"><i class="bi bi-book"></i></div>
+                <div>
+                    <div class="form-card-title">Pilih Kelas</div>
+                    <div style="font-size:12px;color:#6c757d">Pilih kelas yang dituju</div>
+                </div>
+            </div>
+            <div class="section-body" style="padding:16px 18px">
+                <label class="form-label-custom">Kelas <span class="text-danger">*</span></label>
+                <select name="kelas_id"
+                        class="form-control-custom {{ $errors->has('kelas_id') ? 'is-invalid' : '' }}">
+                    <option value="">— Pilih Kelas —</option>
+                    @foreach($kelas as $k)
+                        <option value="{{ $k->id }}"
+                            {{ old('kelas_id') == $k->id ? 'selected' : '' }}>
+                            [Semester {{ $k->mataKuliah->semester }}] {{ $k->kode_kelas }} — {{ $k->mataKuliah->nama_mk ?? '—' }}
+                            ({{ $k->hari }}, {{ \Carbon\Carbon::parse($k->jam_mulai)->format('H:i') }})
+                        </option>
+                    @endforeach
+                </select>
+                @error('kelas_id')
+                    <div class="invalid-msg"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+        @endif
+
     </div>
 
-    {{-- Sidebar --}}
     <div class="col-lg-4">
-        <div class="form-card">
-            <div class="form-card-body">
+        <div class="section-card">
+            <div class="section-body" style="padding:16px 18px">
                 <p style="font-size:12px;color:#6c757d;margin-bottom:14px">
                     <i class="bi bi-info-circle me-1"></i>
-                    Pastikan mahasiswa belum terdaftar di kelas yang sama sebelum menyimpan.
+                    @if($isMahasiswa)
+                        Mata kuliah wajib ulang otomatis terdaftar. Pilih mata kuliah baru sesuai kuota SKS tersisa.
+                    @else
+                        Pastikan mahasiswa belum terdaftar di kelas yang sama sebelum menyimpan.
+                    @endif
                 </p>
                 <div class="d-grid gap-2">
-                    <button type="submit" class="btn-save w-100 justify-content-center">
+                    <button type="submit" class="btn-submit w-100 justify-content-center">
                         <i class="bi bi-check-lg"></i> Simpan KRS
                     </button>
-                    <a href="{{ route('krs.index') }}" class="btn-cancel w-100 justify-content-center">
+                    <a href="{{ $isMahasiswa ? route('krs.mahasiswa') : route('krs.index') }}" class="btn-cancel w-100 justify-content-center">
                         <i class="bi bi-x"></i> Batal
                     </a>
                 </div>
@@ -250,4 +356,30 @@
 </div>
 
 </form>
+
+@if($isMahasiswa)
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const checks = document.querySelectorAll('.kelas-check');
+    const sksDipilih = document.getElementById('sksDipilih');
+    const sksTotal = document.getElementById('sksTotal');
+    const sksUlang = {{ $sksUlang }};
+    const maksSks = {{ $maksSks }};
+
+    function updateSks() {
+        let total = 0;
+        checks.forEach(c => {
+            if (c.checked && !c.disabled) total += parseInt(c.dataset.sks || 0);
+        });
+        sksDipilih.textContent = total;
+        const grand = sksUlang + total;
+        sksTotal.textContent = grand;
+        sksTotal.className = grand > maksSks ? 'sks-over' : '';
+    }
+
+    checks.forEach(c => c.addEventListener('change', updateSks));
+});
+</script>
+@endif
+
 @endsection

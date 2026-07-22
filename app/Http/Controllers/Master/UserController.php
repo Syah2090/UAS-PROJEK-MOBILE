@@ -23,7 +23,7 @@ class UserController extends Controller
         }
 
         if ($request->filled('role')) {
-            $query->where('role', $request->role);
+            $query->whereRaw('LOWER(role) = ?', [strtolower($request->role)]);
         }
 
         if ($request->filled('status')) {
@@ -34,10 +34,10 @@ class UserController extends Controller
 
         $stats = [
             'total'     => User::count(),
-            'admin'     => User::where('role', 'admin')->count(),     // ← lowercase
-            'operator'  => User::where('role', 'operator')->count(),  // ← lowercase
-            'dosen'     => User::where('role', 'dosen')->count(),     // ← lowercase
-            'mahasiswa' => User::where('role', 'mahasiswa')->count(), // ← lowercase
+            'admin'     => User::whereRaw('LOWER(role) = ?', ['admin'])->count(),
+            'operator'  => User::whereRaw('LOWER(role) = ?', ['operator'])->count(),
+            'dosen'     => User::whereRaw('LOWER(role) = ?', ['dosen'])->count(),
+            'mahasiswa' => User::whereRaw('LOWER(role) = ?', ['mahasiswa'])->count(),
             'active'    => User::where('status', 'Active')->count(),
             'inactive'  => User::where('status', 'Inactive')->count(),
         ];

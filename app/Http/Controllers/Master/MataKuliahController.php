@@ -122,6 +122,37 @@ class MataKuliahController extends Controller
                          ->with('success', 'Mata kuliah berhasil dihapus.');
     }
 
+    public function editPrasyarat($id)
+    {
+        $mataKuliah = MataKuliah::with('prasyarat')->findOrFail($id);
+        $semesterMK = $mataKuliah->semester;
+
+        $calonPrasyarat = MataKuliah::where('program_studi_id', $mataKuliah->program_studi_id)
+            ->where('id', '!=', $mataKuliah->id)
+            ->where('semester', '<', $semesterMK)
+            ->where('status', 'Active')
+            ->orderBy('semester')
+            ->orderBy('nama_mk')
+            ->get();
+
+        return view('master.mata-kuliah.prasyarat', compact('mataKuliah', 'calonPrasyarat'));
+    }
+
+    public function updatePrasyarat(Request $request, $id)
+    {
+        $mataKuliah = MataKuliah::findOrFail($id);
+
+        $request->validate([
+            'prasyarat_ids' => 'nullable|array',
+            'prasyarat_ids.*' => 'integer|exists:mata_kuliahs,id',
+        ]);
+
+        $mataKuliah->prasyarat()->sync($request->prasyarat_ids ?? []);
+
+        return redirect()->route('mata-kuliah.show', $id)
+            ->with('success', 'Prasyarat mata kuliah berhasil diperbarui.');
+    }
+
     public function apiIndex(Request $request): JsonResponse
     {
         $query = MataKuliah::with(['programStudi', 'dosen']); // ✅ UBAH: tambah 'dosen'

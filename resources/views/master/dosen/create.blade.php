@@ -2,113 +2,13 @@
 
 @section('title', 'Tambah Dosen')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-
-
-    <a href="{{ route('ruang.index') }}"
-   class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-    <i class="bi bi-door-open"></i> Ruang
-    </a>
-
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-@endsection
-
-
 @push('styles')
 <style>
-    .form-card {
-        background: #fff;
-        border: 1px solid #e9ecef;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 760px;
-        overflow: hidden;
-        margin: 0 auto;
-    }
     .form-card-header {
-        padding: 28px 32px 24px;
-        border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; justify-content: space-between;
-        flex-wrap: wrap; gap: 12px;
+        justify-content: space-between; flex-wrap: wrap;
     }
     .form-card-header-left { display: flex; align-items: center; gap: 14px; }
-    .icon-wrap {
-        width: 44px; height: 44px;
-        background: #dbeafe;
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 22px; color: #1d4ed8; }
-    .form-card-body { padding: 28px 32px; }
-    .section-title {
-        font-size: 11px; font-weight: 600;
-        text-transform: uppercase; letter-spacing: 0.06em;
-        color: #6c757d; margin-bottom: 16px;
-        padding-bottom: 8px; border-bottom: 1px solid #f0f0f0;
-    }
-    .form-label { font-size: 13px; font-weight: 500; color: #374151; margin-bottom: 6px; }
-    .form-label .req { color: #dc3545; }
-    .form-control, .form-select {
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        font-size: 14px; height: 42px;
-        transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .form-control:focus, .form-select:focus {
-        border-color: #1d4ed8;
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
-    }
-    .is-invalid { border-color: #dc3545 !important; }
-    .error-msg { font-size: 12px; color: #dc3545; margin-top: 4px; }
-    .btn-batal {
-        border: 1px solid #dee2e6; background: #fff;
-        color: #6c757d; border-radius: 8px;
-        padding: 10px 20px; font-size: 14px;
-        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-batal:hover { background: #f8fafc; color: #212529; }
-    .btn-simpan {
-        background: #1d4ed8; color: #fff;
-        border: none; border-radius: 8px;
-        padding: 10px 24px; font-size: 14px; font-weight: 500;
-        display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-simpan:hover { background: #1e40af; color: #fff; }
-    .back-link {
-        font-size: 12px; color: #6c757d; text-decoration: none;
-        display: inline-flex; align-items: center; gap: 4px;
-    }
-    .back-link:hover { color: #212529; }
-
-    /* Mode selector */
+    .section-title { padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
     .mode-selector { display: flex; gap: 10px; flex-wrap: wrap; }
     .mode-label {
         display: flex; align-items: center; gap: 8px;
@@ -118,16 +18,7 @@
         transition: all .15s;
     }
     .mode-label:has(input:checked) {
-        border-color: #1d4ed8;
-        background: #eff6ff;
-        color: #1d4ed8;
-    }
-
-    .alert-error {
-        display: flex; align-items: center; gap: 10px;
-        background: #fef2f2; border: 1px solid #fecaca;
-        border-radius: 10px; padding: 12px 16px;
-        margin-bottom: 20px; font-size: 13px; color: #991b1b;
+        border-color: #1d4ed8; background: #eff6ff; color: #1d4ed8;
     }
 </style>
 @endpush

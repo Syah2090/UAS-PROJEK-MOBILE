@@ -3,722 +3,864 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login — SIAKAD</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * { font-family: 'Inter', system-ui, sans-serif; }
+
         body {
-            background-color: #f8fafc;
+            background: #0b1120;
             min-height: 100vh;
             margin: 0;
-        }
-
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeSlideRight {
-            from { opacity: 0; transform: translateX(-14px); }
-            to   { opacity: 1; transform: translateX(0); }
-        }
-
-        /* ── Wrapper: 2 kolom ── */
-        .login-wrapper {
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* ── Kolom kiri: Form Login ── */
-        .login-col {
-            flex: 0 0 460px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 32px;
-            background:
-                radial-gradient(circle at 0% 0%, rgba(29,78,216,.04), transparent 45%),
-                radial-gradient(circle at 100% 100%, rgba(29,78,216,.03), transparent 45%),
-                #fff;
-        }
-        .login-card {
-            width: 100%;
-            max-width: 380px;
-            background: #fff;
-            border: 1px solid #f1f3f5;
-            border-radius: 22px;
-            padding: 36px 32px;
-            box-shadow: 0 10px 40px rgba(15,23,42,.06);
-            animation: fadeSlideUp .5s ease both;
-        }
-        .icon-wrap {
-            width: 48px; height: 48px;
-            background: #dbeafe;
-            border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 20px;
-        }
-        .icon-wrap i { font-size: 22px; color: #1d4ed8; }
-        .login-title {
-            font-size: 21px; font-weight: 700;
-            color: #212529; margin-bottom: 4px;
-        }
-        .login-sub {
-            font-size: 13px; color: #6c757d;
-            margin-bottom: 28px;
-        }
-        .login-footer {
-            text-align: center;
-            font-size: 11.5px;
-            color: #adb5bd;
-            margin-top: 20px;
-        }
-        .form-label {
-            font-size: 13px; font-weight: 500;
-            color: #374151; margin-bottom: 6px;
-        }
-        .form-control {
-            border: 1px solid #dee2e6;
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-size: 14px;
-            height: 44px;
-            transition: border-color .15s, box-shadow .15s;
-        }
-        .form-control:focus {
-            border-color: #1d4ed8;
-            box-shadow: 0 0 0 3px rgba(29,78,216,.1);
-        }
-        .input-group:focus-within .input-group-text {
-            border-color: #1d4ed8 !important;
-        }
-        .input-group .form-control { border-radius: 10px 0 0 10px; }
-        .input-group-text { transition: border-color .15s; }
-        .btn-toggle-pass {
-            border: 1px solid #dee2e6; border-left: none;
-            background: #fff; color: #6c757d;
-            border-radius: 0 10px 10px 0;
-            padding: 0 14px;
-            transition: background .15s, color .15s;
-        }
-        .btn-toggle-pass:hover { background: #f8fafc; color: #1d4ed8; }
-        .btn-login {
-            background: #1d4ed8; color: #fff;
-            border: none; border-radius: 10px;
-            padding: 12px; font-size: 14px;
-            font-weight: 600; width: 100%;
-            transition: background .15s, transform .15s, box-shadow .15s;
-            display: flex; align-items: center;
-            justify-content: center; gap: 6px;
-            box-shadow: 0 4px 14px rgba(29,78,216,.25);
-        }
-        .btn-login:hover { background: #1e40af; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(29,78,216,.3); }
-        .btn-login:active { transform: translateY(0); }
-        .alert-error {
-            background: #fee2e2; border: 1px solid #fecaca;
-            border-radius: 10px; padding: 10px 14px;
-            font-size: 13px; color: #991b1b;
-            margin-bottom: 20px;
-            display: flex; align-items: center; gap: 8px;
-        }
-
-        /* ── Kolom kanan: Preview Grafik ── */
-        .preview-col {
-            flex: 1;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(96,165,250,.35), transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(129,140,248,.3), transparent 50%),
-                linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #1e40af 100%);
-            position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 48px;
         }
-        .pv-circle1 {
-            position: absolute; top: -80px; right: 30px;
-            width: 280px; height: 280px; border-radius: 50%;
-            background: rgba(255,255,255,.05);
-            filter: blur(2px);
+
+        /* ── Animated background ── */
+        .bg-canvas {
+            position: fixed; inset: 0;
+            overflow: hidden;
+            z-index: 0;
         }
-        .pv-circle2 {
-            position: absolute; bottom: -100px; left: -60px;
-            width: 320px; height: 320px; border-radius: 50%;
-            background: rgba(255,255,255,.04);
+        .bg-canvas .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .4;
+            animation: orbFloat 12s ease-in-out infinite;
         }
-        .pv-circle3 {
-            position: absolute; top: 45%; left: 6%;
-            width: 90px; height: 90px; border-radius: 50%;
-            background: rgba(255,255,255,.03);
+        .orb-1 { width: 520px; height: 520px; background: #1d4ed8; top: -10%; left: -8%; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; background: #7c3aed; bottom: -12%; right: -6%; animation-delay: -4s; }
+        .orb-3 { width: 300px; height: 300px; background: #0891b2; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -8s; }
+        .orb-4 { width: 200px; height: 200px; background: #f59e0b; top: 15%; right: 20%; animation-delay: -2s; opacity: .2; }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            25%      { transform: translate(30px,-40px) scale(1.05); }
+            50%      { transform: translate(-20px,20px) scale(.95); }
+            75%      { transform: translate(40px,30px) scale(1.02); }
         }
-        .pv-grid-overlay {
-            position: absolute; inset: 0;
+
+        .grid-overlay {
+            position: fixed; inset: 0;
             background-image:
-                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-            background-size: 42px 42px;
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            z-index: 0;
             pointer-events: none;
         }
 
-        .pv-content {
+        /* ── Stars ── */
+        .stars-container {
+            position: fixed; inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(.7); }
+            50%      { opacity: var(--max-opacity, .8); transform: scale(1); }
+        }
+
+        /* ── Layout ── */
+        .login-wrapper {
             position: relative;
             z-index: 1;
-            width: 100%;
-            max-width: 480px;
-            animation: fadeSlideRight .6s ease .1s both;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
         }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1040px;
+            background: rgba(255,255,255,.04);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0,0,0,.45);
+            animation: containerIn .7s ease both;
+        }
+        @keyframes containerIn {
+            from { opacity: 0; transform: scale(.96) translateY(16px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ── Left panel: Form ── */
+        .form-panel {
+            flex: 0 0 440px;
+            padding: 48px 40px;
+            background: rgba(255,255,255,.97);
+        }
+        .form-panel .brand {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 36px;
+            transition: transform .2s;
+        }
+        .form-panel .brand:hover {
+            transform: translateX(4px);
+        }
+        .form-panel .brand:hover .brand-icon {
+            box-shadow: 0 4px 16px rgba(124,58,237,.3);
+        }
+        .form-panel .brand-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 20px;
+        }
+        .form-panel .brand-name {
+            font-size: 18px; font-weight: 800;
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .form-panel .brand-sub {
+            font-size: 11px; color: #94a3b8;
+            margin-top: -2px;
+        }
+        .form-panel h1 {
+            font-size: 24px; font-weight: 700;
+            color: #0f172a; margin-bottom: 6px;
+        }
+        .form-panel .lead {
+            font-size: 14px; color: #64748b;
+            margin-bottom: 32px;
+        }
+
+        .form-label-custom {
+            font-size: 12px; font-weight: 600;
+            color: #334155; margin-bottom: 6px;
+            display: block;
+        }
+
+        .input-wrap {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-wrap .input-icon {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 2;
+            transition: color .25s;
+        }
+        .input-wrap.focused .input-icon { color: #1d4ed8; }
+
+        .input-wrap input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px 0 44px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: all .25s;
+            outline: none;
+        }
+        .input-wrap input:focus {
+            border-color: #1d4ed8;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(29,78,216,.1);
+        }
+        .input-wrap input.is-invalid {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239,68,68,.1);
+        }
+        .input-wrap .toggle-pass {
+            position: absolute;
+            right: 10px; top: 50%;
+            transform: translateY(-50%);
+            width: 36px; height: 36px;
+            border: none; border-radius: 8px;
+            background: transparent;
+            color: #94a3b8;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all .2s;
+            z-index: 2;
+        }
+        .input-wrap .toggle-pass:hover {
+            background: #f1f5f9;
+            color: #1d4ed8;
+        }
+
+        .input-wrap .input-line {
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+            transition: all .3s;
+            border-radius: 2px;
+            z-index: 1;
+        }
+        .input-wrap.focused .input-line {
+            width: 100%;
+            left: 0;
+        }
+
+        .input-wrap .error-text {
+            font-size: 11px; color: #ef4444;
+            margin-top: 4px;
+            display: none;
+            align-items: center; gap: 4px;
+        }
+        .input-wrap .error-text.show { display: flex; }
+
+        .btn-login {
+            width: 100%; height: 50px;
+            border: none; border-radius: 12px;
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            color: #fff;
+            font-size: 15px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer;
+            transition: all .25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(29,78,216,.35);
+        }
+        .btn-login:active { transform: translateY(0); }
+        .btn-login .btn-shimmer {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+            transform: translateX(-100%);
+            transition: none;
+        }
+        .btn-login:hover .btn-shimmer {
+            animation: shimmer 1.4s ease infinite;
+        }
+        @keyframes shimmer {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .btn-login.loading {
+            pointer-events: none;
+        }
+        .btn-login.loading .btn-text { display: none; }
+        .btn-login.loading .btn-spinner { display: flex; }
+
+        .btn-spinner {
+            display: none;
+            align-items: center; gap: 8px;
+        }
+        .btn-spinner .spinner-icon {
+            width: 20px; height: 20px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .alert-custom {
+            display: none;
+            align-items: center; gap: 10px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 24px;
+            animation: alertIn .35s ease both;
+        }
+        .alert-custom.show { display: flex; }
+        .alert-custom.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+        .alert-custom.success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+        .alert-custom i { font-size: 16px; flex-shrink: 0; }
+        @keyframes alertIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Right panel: Preview ── */
+        .preview-panel {
+            flex: 1;
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .preview-panel::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(29,78,216,.15), transparent 55%),
+                radial-gradient(ellipse at 70% 50%, rgba(124,58,237,.12), transparent 50%);
+            pointer-events: none;
+        }
+
         .pv-tag {
             display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(255,255,255,.15);
-            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
             border-radius: 20px;
             padding: 4px 14px;
             font-size: 11px; font-weight: 500;
-            letter-spacing: .06em; text-transform: uppercase;
-            margin-bottom: 16px;
-            color: #fff;
-        }
-        .pv-title {
-            font-size: 28px; font-weight: 700;
-            color: #fff; margin-bottom: 10px;
-            letter-spacing: -.01em;
-            line-height: 1.25;
-        }
-        .pv-sub {
-            font-size: 14px; color: rgba(255,255,255,.65);
-            margin-bottom: 36px;
-            max-width: 380px;
-            line-height: 1.6;
-        }
-
-        /* ── Ilustrasi kustom ── */
-        .pv-illustration {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        .pv-illustration svg { width: 100%; height: auto; display: block; }
-
-        @keyframes floatY {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-10px); }
-        }
-        @keyframes floatY2 {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-7px); }
-        }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-        }
-        .pv-slide .ilus-cap      { animation: floatY 3.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-        .pv-slide .ilus-book     { animation: floatY2 3.8s ease-in-out .3s infinite; transform-origin: center; transform-box: fill-box; }
-        .pv-slide .ilus-badge    { animation: floatY2 3s ease-in-out .5s infinite; transform-origin: center; transform-box: fill-box; }
-        .pv-slide .ilus-orbit    { animation: spinSlow 14s linear infinite; transform-origin: center; transform-box: fill-box; }
-        .pv-slide .ilus-sparkles circle { animation: floatY 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-
-        /* Floating stat chips (di atas ilustrasi) */
-        .pv-chip {
-            position: absolute;
-            display: flex; align-items: center; gap: 9px;
-            background: rgba(255,255,255,.95);
-            border-radius: 14px;
-            padding: 9px 14px 9px 10px;
-            box-shadow: 0 12px 28px rgba(15,23,42,.22);
-            animation: floatY2 3.6s ease-in-out infinite;
-        }
-        .pv-chip-icon {
-            width: 30px; height: 30px;
-            border-radius: 9px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px; flex-shrink: 0;
-        }
-        .pv-chip-val { font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.1; }
-        .pv-chip-lbl { font-size: 9.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
-        .chip-1 { top: -6px; left: -18px; animation-delay: 0s; }
-        .chip-2 { bottom: 30px; right: -24px; animation-delay: .5s; }
-        .chip-3 { bottom: -14px; left: 30px; animation-delay: .9s; }
-
-        .pv-features {
-            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
-            margin-top: 44px;
-        }
-        .pv-feature {
-            display: flex; align-items: center; gap: 8px;
+            letter-spacing: .04em;
             color: rgba(255,255,255,.8);
-            font-size: 12.5px;
+            margin-bottom: 20px;
+            width: fit-content;
         }
 
-        /* ── Slider 2 tampilan ── */
-        .pv-slider {
-            position: relative;
-            min-height: 620px;
-        }
-        .pv-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity .8s ease;
-        }
-        .pv-slide.active {
-            position: relative;
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .pv-dots {
-            display: flex; justify-content: center; gap: 8px;
-            margin-top: 26px;
-        }
-        .pv-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.3);
-            cursor: pointer;
-            transition: background .25s, width .25s;
-        }
-        .pv-dot.active {
-            background: #fff;
-            width: 22px;
-            border-radius: 5px;
-        }
-        .pv-feature i {
-            width: 26px; height: 26px;
-            background: rgba(255,255,255,.1);
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 12px;
-        }
-
-        /* ── Mobile banner (default: disembunyikan, hanya tampil di layar sempit lewat media query) ── */
-        .mobile-banner {
-            display: none;
-            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #1e40af 100%);
-            position: relative;
-            overflow: hidden;
-            padding: 28px 24px 40px;
-            text-align: center;
-        }
-        .mobile-banner .mb-circle1 {
-            position: absolute; top: -50px; right: -30px;
-            width: 160px; height: 160px; border-radius: 50%;
-            background: rgba(255,255,255,.08);
-        }
-        .mobile-banner .mb-circle2 {
-            position: absolute; bottom: -60px; left: -30px;
-            width: 150px; height: 150px; border-radius: 50%;
-            background: rgba(255,255,255,.06);
-        }
-        .mb-icon {
-            width: 44px; height: 44px;
-            background: rgba(255,255,255,.15);
-            border: 1px solid rgba(255,255,255,.25);
-            border-radius: 13px;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 14px;
-            position: relative; z-index: 1;
-        }
-        .mb-icon i { font-size: 20px; color: #fff; }
-        .mobile-banner .pv-tag {
-            position: relative; z-index: 1;
+        .pv-title {
+            font-size: 30px; font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
             margin-bottom: 10px;
         }
-        .mobile-banner .mb-title {
-            position: relative; z-index: 1;
-            font-size: 19px; font-weight: 700;
-            color: #fff; margin-bottom: 6px;
+        .pv-title .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        .mobile-banner .mb-sub {
-            position: relative; z-index: 1;
-            font-size: 12.5px; color: rgba(255,255,255,.8);
-            max-width: 320px; margin: 0 auto;
+        .pv-sub {
+            font-size: 14px;
+            color: rgba(255,255,255,.55);
+            max-width: 380px;
+            line-height: 1.7;
+            margin-bottom: 32px;
         }
 
-        /* ── Responsive breakpoints ── */
+        /* Stats row */
+        .pv-stats {
+            display: flex; gap: 24px;
+            margin-bottom: 32px;
+        }
+        .pv-stat {
+            display: flex; align-items: center; gap: 10px;
+        }
+        .pv-stat-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,.7);
+            font-size: 16px;
+        }
+        .pv-stat-num {
+            font-size: 20px; font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+        .pv-stat-num .counter { display: inline-block; }
+        .pv-stat-lbl {
+            font-size: 11px; color: rgba(255,255,255,.5);
+            margin-top: 2px;
+        }
+
+        /* Feature cards */
+        .pv-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .pv-card {
+            padding: 14px 16px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 14px;
+            transition: all .3s;
+            cursor: default;
+        }
+        .pv-card:hover {
+            background: rgba(255,255,255,.08);
+            border-color: rgba(255,255,255,.12);
+            transform: translateY(-2px);
+        }
+        .pv-card-icon {
+            width: 30px; height: 30px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.08);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,.7);
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: all .3s;
+        }
+        .pv-card:hover .pv-card-icon {
+            background: rgba(29,78,216,.2);
+            color: #60a5fa;
+        }
+        .pv-card-title {
+            font-size: 12px; font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+        .pv-card-sub {
+            font-size: 11px;
+            color: rgba(255,255,255,.4);
+        }
+
+        .pv-card:nth-child(1) .pv-card-icon { color: #60a5fa; }
+        .pv-card:nth-child(2) .pv-card-icon { color: #a78bfa; }
+        .pv-card:nth-child(3) .pv-card-icon { color: #34d399; }
+        .pv-card:nth-child(4) .pv-card-icon { color: #fbbf24; }
+
+        /* ── Particles ── */
+        .particles-canvas {
+            position: fixed; inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Responsive ── */
         @media (max-width: 991px) {
-            .preview-col { display: none; }
-            .login-wrapper { flex-direction: column; }
-            .login-col { flex: 1; padding: 0; }
-            .mobile-banner { display: block; }
-            .login-card {
-                border-radius: 0;
-                box-shadow: none;
-                border: none;
-                max-width: 460px;
-                margin-top: -24px;
-                position: relative;
-                z-index: 2;
-            }
-            .icon-wrap { display: none; }
+            .preview-panel { display: none; }
+            .form-panel { flex: 1; padding: 36px 28px; }
+            .login-container { max-width: 460px; border-radius: 20px; }
+            body { overflow-y: auto; }
         }
-
         @media (max-width: 480px) {
-            .login-card { padding: 28px 22px; }
-            .mobile-banner { padding: 24px 18px 34px; }
-            .mb-title { font-size: 17px; }
-            .login-title { font-size: 19px; }
-            .btn-login { padding: 13px; font-size: 15px; }
-            .form-control { height: 46px; }
+            .form-panel { padding: 28px 20px; }
+            .login-wrapper { padding: 12px; }
         }
     </style>
 </head>
 <body>
 
+<div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+</div>
+<div class="grid-overlay"></div>
+<canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+<div class="stars-container" id="starsContainer"></div>
+
 <div class="login-wrapper">
+    <div class="login-container">
 
-    {{-- ══ MOBILE BANNER (hanya tampil di layar sempit) ══ --}}
-    <div class="mobile-banner">
-        <div class="mb-circle1"></div>
-        <div class="mb-circle2"></div>
-        <div class="mb-icon">
-            <i class="bi bi-mortarboard-fill"></i>
-        </div>
-        <div class="pv-tag">
-            <i class="bi bi-shield-check"></i> Sistem Informasi Akademik
-        </div>
-        <div class="mb-title">Pantau Perkuliahanmu, Tanpa Ribet</div>
-        <p class="mb-sub">Cek nilai dan jadwal kuliah kapan saja, di mana saja, hanya dalam beberapa klik.</p>
-    </div>
+        {{-- ══ LEFT: Form ══ --}}
+        <div class="form-panel">
+            <a href="{{ url('/') }}" class="brand" style="text-decoration:none;cursor:pointer;">
+                <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    <div class="brand-name">SIAKAD</div>
+                    <div class="brand-sub">Sistem Informasi Akademik</div>
+                </div>
+            </a>
 
-    {{-- ══ KOLOM KIRI: FORM LOGIN ══ --}}
-    <div class="login-col">
-        <div class="login-card">
+            <h1>Selamat Datang</h1>
+            <p class="lead">Masuk untuk melanjutkan</p>
 
-            <div class="icon-wrap">
-                <i class="bi bi-shield-lock-fill"></i>
-            </div>
-
-            <div class="login-title">Selamat Datang</div>
-            <div class="login-sub">Masuk untuk mengakses sistem data mahasiswa</div>
-
-            {{-- Error message --}}
-            @if ($errors->any())
-            <div class="alert-error">
+            <div class="alert-custom error" id="serverAlert">
                 <i class="bi bi-exclamation-circle-fill"></i>
-                {{ $errors->first() }}
+                <span id="alertMessage">{{ session('error') ?? $errors->first() ?? '' }}</span>
             </div>
-            @endif
 
-            <form action="{{ route('login.post') }}" method="POST">
+            <form action="{{ route('login.post') }}" method="POST" id="loginForm">
                 @csrf
 
-                {{-- Email --}}
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <div class="input-group">
-                        <span class="input-group-text" style="border-radius:10px 0 0 10px; border-color:#dee2e6; background:#f8fafc">
-                            <i class="bi bi-envelope" style="color:#6c757d; font-size:14px"></i>
-                        </span>
-                        <input type="email" name="email" class="form-control"
-                            placeholder="nama@email.com"
-                            value="{{ old('email') }}" required>
+                <div class="input-wrap" id="emailWrap">
+                    <i class="bi bi-envelope-fill input-icon"></i>
+                    <input type="email" name="email" id="emailInput"
+                        placeholder="nama@email.com"
+                        value="{{ old('email') }}" required autocomplete="email">
+                    <div class="input-line"></div>
+                    <div class="error-text" id="emailError">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span></span>
                     </div>
                 </div>
 
-                {{-- Password --}}
-                <div class="mb-4">
-                    <label class="form-label">Password</label>
-                    <div class="input-group">
-                        <span class="input-group-text" style="border-radius:10px 0 0 10px; border-color:#dee2e6; background:#f8fafc">
-                            <i class="bi bi-lock" style="color:#6c757d; font-size:14px"></i>
-                        </span>
-                        <input type="password" name="password" id="passwordInput"
-                            class="form-control" placeholder="••••••••" required>
-                        <button type="button" class="btn-toggle-pass"
-                            onclick="togglePassword()">
-                            <i class="bi bi-eye" id="eyeIcon" style="font-size:14px"></i>
-                        </button>
+                <div class="input-wrap" id="passwordWrap">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    <input type="password" name="password" id="passwordInput"
+                        placeholder="Masukkan password" required autocomplete="current-password">
+                    <button type="button" class="toggle-pass" id="togglePass" tabindex="-1">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                    <div class="input-line"></div>
+                    <div class="error-text" id="passwordError">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span></span>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-login">
-                    <i class="bi bi-box-arrow-in-right"></i> Masuk
+                <button type="submit" class="btn-login" id="btnLogin">
+                    <span class="btn-shimmer"></span>
+                    <span class="btn-text"><i class="bi bi-box-arrow-in-right"></i> Masuk</span>
+                    <span class="btn-spinner">
+                        <span class="spinner-icon"></span>
+                        Memproses...
+                    </span>
                 </button>
-
             </form>
 
-            <div class="login-footer">
+            <div class="form-footer">
                 &copy; {{ now()->year }} Sistem Informasi Akademik
             </div>
         </div>
-    </div>
 
-    {{-- ══ KOLOM KANAN: PREVIEW DASHBOARD ══ --}}
-    <div class="preview-col">
-        <div class="pv-grid-overlay"></div>
-        <div class="pv-circle1"></div>
-        <div class="pv-circle2"></div>
-        <div class="pv-circle3"></div>
-
-        <div class="pv-content">
-            <div class="pv-slider">
-
-                {{-- ═══ SLIDE 1: Manajemen Data Akademik ═══ --}}
-                <div class="pv-slide active" data-slide="0">
-                    <div class="pv-tag">
-                        <i class="bi bi-mortarboard-fill"></i> Sistem Informasi Akademik
-                    </div>
-                    <div class="pv-title">Pantau Perkuliahanmu,<br>Tanpa Ribet</div>
-                    <p class="pv-sub">Cek nilai dan jadwal kuliah kapan saja, di mana saja, hanya dalam beberapa klik.</p>
-
-                    <div class="pv-illustration">
-                        <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <filter id="softShadow1" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0b1e63" flood-opacity="0.28"/>
-                                </filter>
-                            </defs>
-
-                            <path d="M60,150 C40,80 120,20 210,25 C300,30 360,80 355,160 C350,235 290,300 200,305 C105,310 82,225 60,150 Z"
-                                fill="rgba(255,255,255,.05)"/>
-
-                            <g class="ilus-sparkles">
-                                <circle cx="45" cy="70" r="3.5" fill="#fbbf24" opacity=".8"/>
-                                <circle cx="360" cy="200" r="3" fill="#4ade80" opacity=".7"/>
-                                <circle cx="30" cy="230" r="2.5" fill="#60a5fa" opacity=".7"/>
-                                <circle cx="330" cy="40" r="2.5" fill="#fbbf24" opacity=".6"/>
-                            </g>
-
-                            <path d="M120,255 L280,255 L262,278 L138,278 Z" fill="rgba(0,0,0,.15)"/>
-                            <rect x="150" y="278" width="100" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
-
-                            <g filter="url(#softShadow1)">
-                                <rect x="95" y="95" width="210" height="150" rx="14" fill="#ffffff"/>
-                                <rect x="109" y="109" width="182" height="106" rx="8" fill="#eef2ff"/>
-                                <rect x="128" y="170" width="20" height="35" rx="4" fill="#93c5fd"/>
-                                <rect x="158" y="150" width="20" height="55" rx="4" fill="#3b82f6"/>
-                                <rect x="188" y="130" width="20" height="75" rx="4" fill="#1d4ed8"/>
-                                <rect x="218" y="158" width="20" height="47" rx="4" fill="#60a5fa"/>
-                                <polyline points="128,145 158,120 188,100 218,112 248,90"
-                                    fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                <circle cx="248" cy="90" r="4.5" fill="#22c55e"/>
-                                <rect x="128" y="222" width="70" height="6" rx="3" fill="#c7d2fe"/>
-                                <rect x="204" y="222" width="40" height="6" rx="3" fill="#e0e7ff"/>
-                            </g>
-
-                            <g class="ilus-book" filter="url(#softShadow1)">
-                                <rect x="35" y="222" width="70" height="16" rx="4" fill="#fbbf24" transform="rotate(-4 70 230)"/>
-                                <rect x="38" y="206" width="70" height="16" rx="4" fill="#f472b6" transform="rotate(3 73 214)"/>
-                                <rect x="40" y="190" width="70" height="16" rx="4" fill="#34d399" transform="rotate(-2 75 198)"/>
-                            </g>
-
-                            <circle class="ilus-orbit" cx="336" cy="96" r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="4 6"/>
-                            <g class="ilus-cap" filter="url(#softShadow1)">
-                                <ellipse cx="322" cy="118" rx="19" ry="5" fill="rgba(0,0,0,.12)"/>
-                                <path d="M322,88 L354,101 L322,114 L290,101 Z" fill="#1e293b"/>
-                                <rect x="313" y="101" width="18" height="12" rx="2" fill="#334155"/>
-                                <circle cx="322" cy="101" r="4" fill="#fbbf24"/>
-                                <line x1="354" y1="101" x2="354" y2="118" stroke="#fbbf24" stroke-width="2"/>
-                                <circle cx="354" cy="121" r="3" fill="#fbbf24"/>
-                            </g>
-
-                            <g class="ilus-badge" filter="url(#softShadow1)">
-                                <circle cx="90" cy="118" r="17" fill="#22c55e"/>
-                                <path d="M82,118 L88,124 L99,111" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
-                        </svg>
-
-                        <div class="pv-chip chip-1">
-                            <div class="pv-chip-icon" style="background:#eff6ff;color:#2563eb">
-                                <i class="bi bi-people-fill"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">28</div>
-                                <div class="pv-chip-lbl">Mahasiswa</div>
-                            </div>
-                        </div>
-                        <div class="pv-chip chip-2">
-                            <div class="pv-chip-icon" style="background:#f0fdf4;color:#16a34a">
-                                <i class="bi bi-graph-up-arrow"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">100%</div>
-                                <div class="pv-chip-lbl">Aktif</div>
-                            </div>
-                        </div>
-                        <div class="pv-chip chip-3">
-                            <div class="pv-chip-icon" style="background:#fef3c7;color:#b45309">
-                                <i class="bi bi-lightning-charge-fill"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">Live</div>
-                                <div class="pv-chip-lbl">Real-time</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pv-features">
-                        <div class="pv-feature"><i class="bi bi-shield-check"></i> Data aman</div>
-                        <div class="pv-feature"><i class="bi bi-lightning-charge"></i> Real-time</div>
-                        <div class="pv-feature"><i class="bi bi-graph-up"></i> Laporan lengkap</div>
-                    </div>
-                </div>
-
-                {{-- ═══ SLIDE 2: Keamanan Data ═══ --}}
-                <div class="pv-slide" data-slide="1">
-                    <div class="pv-tag">
-                        <i class="bi bi-shield-lock-fill"></i> Keamanan Terjamin
-                    </div>
-                    <div class="pv-title">Data akademik<br>tersimpan aman</div>
-                    <p class="pv-sub">Setiap data dienkripsi dan dicadangkan otomatis, sehingga informasi kampus selalu terlindungi.</p>
-
-                    <div class="pv-illustration">
-                        <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <filter id="softShadow2" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0b1e63" flood-opacity="0.28"/>
-                                </filter>
-                                <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="100%" stop-color="#dbeafe"/>
-                                </linearGradient>
-                            </defs>
-
-                            <path d="M60,150 C40,80 120,20 210,25 C300,30 360,80 355,160 C350,235 290,300 200,305 C105,310 82,225 60,150 Z"
-                                fill="rgba(255,255,255,.05)"/>
-
-                            <g class="ilus-sparkles">
-                                <circle cx="55" cy="60" r="3.5" fill="#fbbf24" opacity=".8"/>
-                                <circle cx="350" cy="230" r="3" fill="#4ade80" opacity=".7"/>
-                                <circle cx="40" cy="250" r="2.5" fill="#60a5fa" opacity=".7"/>
-                                <circle cx="320" cy="55" r="2.5" fill="#fbbf24" opacity=".6"/>
-                            </g>
-
-                            {{-- orbit dashed di sekeliling shield --}}
-                            <circle class="ilus-orbit" cx="200" cy="165" r="108" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-dasharray="5 8"/>
-
-                            {{-- shield utama --}}
-                            <g filter="url(#softShadow2)">
-                                <path d="M200,55 L268,82 L268,168 C268,224 240,262 200,282 C160,262 132,224 132,168 L132,82 Z"
-                                    fill="url(#shieldGrad)"/>
-                                {{-- gembok --}}
-                                <path d="M186,158 a14,14 0 0 1 28,0 v14 h-28 z" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linejoin="round"/>
-                                <rect x="178" y="172" width="44" height="36" rx="7" fill="#1d4ed8"/>
-                                <circle cx="200" cy="188" r="4.5" fill="#dbeafe"/>
-                                <rect x="197.5" y="188" width="5" height="10" fill="#dbeafe"/>
-                            </g>
-
-                            {{-- awan backup melayang --}}
-                            <g class="ilus-cap" filter="url(#softShadow2)">
-                                <ellipse cx="320" cy="128" rx="21" ry="5" fill="rgba(0,0,0,.1)"/>
-                                <path d="M300,108 a11,11 0 0 1 8,-18 a14,14 0 0 1 27,-2 a10,10 0 0 1 1,20 z" fill="#ffffff"/>
-                                <path d="M312,100 l0,10 M317,100 l0,10" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M311,106 l3,-5 l3,5" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
-
-                            {{-- kunci melayang --}}
-                            <g class="ilus-book" filter="url(#softShadow2)">
-                                <ellipse cx="76" cy="230" rx="19" ry="5" fill="rgba(0,0,0,.1)"/>
-                                <circle cx="70" cy="208" r="11" fill="none" stroke="#fbbf24" stroke-width="5"/>
-                                <rect x="78" y="212" width="26" height="6" rx="2" fill="#fbbf24" transform="rotate(28 78 212)"/>
-                            </g>
-
-                            {{-- badge verifikasi --}}
-                            <g class="ilus-badge" filter="url(#softShadow2)">
-                                <circle cx="92" cy="110" r="17" fill="#22c55e"/>
-                                <path d="M84,110 L90,116 L101,103" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
-                        </svg>
-
-                        <div class="pv-chip chip-1">
-                            <div class="pv-chip-icon" style="background:#eff6ff;color:#2563eb">
-                                <i class="bi bi-shield-lock-fill"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">SSL</div>
-                                <div class="pv-chip-lbl">Terenkripsi</div>
-                            </div>
-                        </div>
-                        <div class="pv-chip chip-2">
-                            <div class="pv-chip-icon" style="background:#f0fdf4;color:#16a34a">
-                                <i class="bi bi-cloud-arrow-up-fill"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">Auto</div>
-                                <div class="pv-chip-lbl">Backup</div>
-                            </div>
-                        </div>
-                        <div class="pv-chip chip-3">
-                            <div class="pv-chip-icon" style="background:#fef3c7;color:#b45309">
-                                <i class="bi bi-eye-fill"></i>
-                            </div>
-                            <div>
-                                <div class="pv-chip-val">24/7</div>
-                                <div class="pv-chip-lbl">Monitoring</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pv-features">
-                        <div class="pv-feature"><i class="bi bi-hdd-network"></i> Server terpercaya</div>
-                        <div class="pv-feature"><i class="bi bi-arrow-repeat"></i> Backup rutin</div>
-                        <div class="pv-feature"><i class="bi bi-person-check"></i> Akses terkontrol</div>
-                    </div>
-                </div>
-
+        {{-- ══ RIGHT: Preview ══ --}}
+        <div class="preview-panel">
+            <div class="pv-tag">
+                <i class="bi bi-mortarboard-fill"></i> SIAKAD v2.0
             </div>
 
-            {{-- indikator titik --}}
-            <div class="pv-dots">
-                <span class="pv-dot active" data-index="0"></span>
-                <span class="pv-dot" data-index="1"></span>
+            <div class="pv-title">
+                Kelola Akademik<br>
+                <span class="gradient-text">Cepat &amp; Efisien</span>
+            </div>
+            <p class="pv-sub">Pantau nilai, jadwal, KRS, dan seluruh aktivitas perkuliahan dalam satu platform terintegrasi.</p>
+
+            <div class="pv-stats">
+                <div class="pv-stat">
+                    <div class="pv-stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <div class="pv-stat-num"><span class="counter" data-target="{{ $stats['mahasiswa'] }}">0</span></div>
+                        <div class="pv-stat-lbl">Mahasiswa</div>
+                    </div>
+                </div>
+                <div class="pv-stat">
+                    <div class="pv-stat-icon"><i class="bi bi-book-fill"></i></div>
+                    <div>
+                        <div class="pv-stat-num"><span class="counter" data-target="{{ $stats['mata_kuliah'] }}">0</span></div>
+                        <div class="pv-stat-lbl">Mata Kuliah</div>
+                    </div>
+                </div>
+                <div class="pv-stat">
+                    <div class="pv-stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+                    <div>
+                        <div class="pv-stat-num"><span class="counter" data-target="{{ $stats['dosen'] }}">0</span></div>
+                        <div class="pv-stat-lbl">Dosen</div>
+                    </div>
+                </div>
+                <div class="pv-stat">
+                    <div class="pv-stat-icon"><i class="bi bi-mortarboard"></i></div>
+                    <div>
+                        <div class="pv-stat-num"><span class="counter" data-target="{{ $stats['prodi'] }}">0</span></div>
+                        <div class="pv-stat-lbl">Prodi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pv-cards">
+                <div class="pv-card">
+                    <div class="pv-card-icon"><i class="bi bi-journal-check"></i></div>
+                    <div class="pv-card-title">KRS Online</div>
+                    <div class="pv-card-sub">Registrasi mata kuliah tiap semester</div>
+                </div>
+                <div class="pv-card">
+                    <div class="pv-card-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div class="pv-card-title">Nilai & IPK</div>
+                    <div class="pv-card-sub">Pantau hasil akademik real-time</div>
+                </div>
+                <div class="pv-card">
+                    <div class="pv-card-icon"><i class="bi bi-calendar-check"></i></div>
+                    <div class="pv-card-title">Presensi</div>
+                    <div class="pv-card-sub">Rekap kehadiran otomatis</div>
+                </div>
+                <div class="pv-card">
+                    <div class="pv-card-icon"><i class="bi bi-files"></i></div>
+                    <div class="pv-card-title">Tugas</div>
+                    <div class="pv-card-sub">Upload & penilaian tugas</div>
+                </div>
             </div>
         </div>
-    </div>
 
+    </div>
 </div>
 
 <script>
 (function () {
-    const slides = document.querySelectorAll('.pv-slide');
-    const dots   = document.querySelectorAll('.pv-dot');
-    let current  = 0;
-    let timer;
+    'use strict';
 
-    function showSlide(index) {
-        slides.forEach((s, i) => s.classList.toggle('active', i === index));
-        dots.forEach((d, i) => d.classList.toggle('active', i === index));
-        current = index;
+    // ── 1. Stars ──────────────────────────────────────────────
+    const starsContainer = document.getElementById('starsContainer');
+    for (let i = 0; i < 140; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+        star.style.setProperty('--max-opacity', (.3 + Math.random() * .7));
+        star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
+        star.style.animationDelay = (Math.random() * 4) + 's';
+        starsContainer.appendChild(star);
     }
 
-    function nextSlide() {
-        showSlide((current + 1) % slides.length);
+    // ── 2. Particles ─────────────────────────────────────────
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function initParticles() {
+        particles = [];
+        const count = Math.min(60, Math.floor(canvas.width * canvas.height / 18000));
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - .5) * .4,
+                vy: (Math.random() - .5) * .4,
+                r: Math.random() * 1.8 + .5,
+                a: Math.random() * .4 + .1,
+            });
+        }
+    }
+    initParticles();
+    window.addEventListener('resize', initParticles);
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+            ctx.fill();
+        });
+
+        // Connect nearby particles
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(255,255,255,${.08 * (1 - dist / 120)})`;
+                    ctx.lineWidth = .5;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        animId = requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // ── 3. Counter animation ──────────────────────────────────
+    const counters = document.querySelectorAll('.counter');
+    let countersAnimated = false;
+
+    function animateCounters() {
+        if (countersAnimated) return;
+        countersAnimated = true;
+        counters.forEach(counter => {
+            const target = parseInt(counter.dataset.target, 10);
+            const duration = 1800;
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(eased * target);
+                if (progress < 1) requestAnimationFrame(update);
+                else counter.textContent = target;
+            }
+            requestAnimationFrame(update);
+        });
     }
 
-    function startAutoplay() {
-        timer = setInterval(nextSlide, 5000);
+    // Trigger counter when visible
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) animateCounters();
+        });
+    }, { threshold: .3 });
+    const statEl = document.querySelector('.pv-stats');
+    if (statEl) observer.observe(statEl);
+    // Fallback after 1.5s
+    setTimeout(animateCounters, 1500);
+
+    // ── 4. Input focus effects ────────────────────────────────
+    document.querySelectorAll('.input-wrap input').forEach(input => {
+        const wrap = input.closest('.input-wrap');
+
+        input.addEventListener('focus', () => wrap.classList.add('focused'));
+        input.addEventListener('blur', () => {
+            if (!input.value) wrap.classList.remove('focused');
+        });
+        if (input.value) wrap.classList.add('focused');
+    });
+
+    // ── 5. Toggle password ────────────────────────────────────
+    const passInput = document.getElementById('passwordInput');
+    const toggleBtn = document.getElementById('togglePass');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    toggleBtn.addEventListener('click', () => {
+        if (passInput.type === 'password') {
+            passInput.type = 'text';
+            eyeIcon.className = 'bi bi-eye-slash';
+            toggleBtn.classList.add('showing');
+        } else {
+            passInput.type = 'password';
+            eyeIcon.className = 'bi bi-eye';
+            toggleBtn.classList.remove('showing');
+        }
+        passInput.focus();
+    });
+
+    // ── 6. Client-side validation ─────────────────────────────
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('emailInput');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const serverAlert = document.getElementById('serverAlert');
+    const alertMessage = document.getElementById('alertMessage');
+    const btnLogin = document.getElementById('btnLogin');
+
+    function showError(wrap, errorEl, msg) {
+        wrap.classList.add('focused');
+        wrap.querySelector('input').classList.add('is-invalid');
+        errorEl.querySelector('span').textContent = msg;
+        errorEl.classList.add('show');
     }
 
-    function resetAutoplay() {
-        clearInterval(timer);
-        startAutoplay();
+    function clearError(wrap, errorEl) {
+        wrap.querySelector('input').classList.remove('is-invalid');
+        errorEl.classList.remove('show');
     }
 
-    dots.forEach(dot => {
-        dot.addEventListener('click', () => {
-            showSlide(parseInt(dot.dataset.index, 10));
-            resetAutoplay();
+    emailInput.addEventListener('input', () => clearError(document.getElementById('emailWrap'), emailError));
+    passInput.addEventListener('input', () => clearError(document.getElementById('passwordWrap'), passwordError));
+
+    // Show server-side errors
+    @if ($errors->any() || session('error'))
+    (function() {
+        serverAlert.classList.add('show');
+        const msg = '{{ session('error') ?? $errors->first() }}';
+        alertMessage.textContent = msg;
+        if (msg.toLowerCase().includes('email') || msg.toLowerCase().includes('password')) {
+            showError(document.getElementById('emailWrap'), emailError, '');
+            emailError.classList.remove('show');
+        }
+    })();
+    @endif
+
+    loginForm.addEventListener('submit', function (e) {
+        let valid = true;
+        clearError(document.getElementById('emailWrap'), emailError);
+        clearError(document.getElementById('passwordWrap'), passwordError);
+        serverAlert.classList.remove('show');
+
+        if (!emailInput.value.trim()) {
+            showError(document.getElementById('emailWrap'), emailError, 'Email wajib diisi');
+            valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+            showError(document.getElementById('emailWrap'), emailError, 'Format email tidak valid');
+            valid = false;
+        }
+
+        if (!passInput.value) {
+            showError(document.getElementById('passwordWrap'), passwordError, 'Password wajib diisi');
+            valid = false;
+        } else if (passInput.value.length < 3) {
+            showError(document.getElementById('passwordWrap'), passwordError, 'Password minimal 3 karakter');
+            valid = false;
+        }
+
+        if (!valid) {
+            e.preventDefault();
+            return;
+        }
+
+        // Loading state
+        btnLogin.classList.add('loading');
+    });
+
+    // ── 7. Typing effect on subtitle ──────────────────────────
+    const pvSub = document.querySelector('.pv-sub');
+    if (pvSub) {
+        const originalText = pvSub.textContent;
+        pvSub.textContent = '';
+        let idx = 0;
+        function typeChar() {
+            if (idx < originalText.length) {
+                pvSub.textContent += originalText.charAt(idx);
+                idx++;
+                setTimeout(typeChar, 20 + Math.random() * 30);
+            }
+        }
+        setTimeout(typeChar, 500);
+    }
+
+    // ── 8. Orb parallax on mousemove ──────────────────────────
+    document.addEventListener('mousemove', e => {
+        const x = (e.clientX / window.innerWidth - .5) * 2;
+        const y = (e.clientY / window.innerHeight - .5) * 2;
+
+        document.querySelectorAll('.orb').forEach((orb, i) => {
+            const speed = .03 + i * .01;
+            orb.style.transform = `translate(${x * 30 * speed}px, ${y * 30 * speed}px)`;
         });
     });
 
-    if (slides.length > 1) startAutoplay();
-})();
+    // ── 9. Card stagger animation ──────────────────────────
+    document.querySelectorAll('.pv-card').forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(16px)';
+        setTimeout(() => {
+            card.style.transition = 'all .5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 800 + i * 120);
+    });
 
-function togglePassword() {
-    const input = document.getElementById('passwordInput');
-    const icon  = document.getElementById('eyeIcon');
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.className = 'bi bi-eye-slash';
-    } else {
-        input.type = 'password';
-        icon.className = 'bi bi-eye';
-    }
-}
+})();
 </script>
 
 </body>

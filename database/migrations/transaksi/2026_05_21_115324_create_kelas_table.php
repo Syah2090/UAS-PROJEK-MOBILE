@@ -35,7 +35,7 @@ return new class extends Migration
                   ->onDelete('cascade');
 
             $table->foreign('ruangan_id')
-                  ->references('id')->on('ruangs')
+                  ->references('id')->on('ruang')
                   ->onDelete('cascade');
 
             // ── Unique: kode kelas unik per mata kuliah ────────

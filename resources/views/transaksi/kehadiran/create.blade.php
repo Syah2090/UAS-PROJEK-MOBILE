@@ -1,26 +1,8 @@
 @extends('layouts.siakad')
 @section('title', 'Input Absensi')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('kelas.index') }}" class="nav-link-item">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-    <a href="{{ route('kehadiran.index') }}" class="nav-link-item active">
-        <i class="bi bi-calendar-check"></i> Kehadiran
-    </a>
-    @if(auth()->user()->role === 'admin')
-    <a href="{{ route('users.index') }}" class="nav-link-item">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .filter-card { background:#fff; border:1px solid #e9ecef; border-radius:16px; padding:20px; margin-bottom:16px; }
     .form-label-custom { font-size:12px; font-weight:600; color:#6c757d; text-transform:uppercase; letter-spacing:.4px; margin-bottom:5px; display:block; }
     .form-control-custom, .form-select-custom {
         width:100%; padding:9px 13px; font-size:13px; color:#212529;
@@ -54,11 +36,6 @@
     input[value="Sakit"]:checked  + .status-label { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
     input[value="Alpha"]:checked  + .status-label { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
 
-    .btn-act { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:9px; font-size:13px; text-decoration:none; border:1px solid #dee2e6; background:#fff; color:#495057; transition:all .15s; cursor:pointer; }
-    .btn-act:hover { background:#dbeafe; border-color:#1d4ed8; color:#1d4ed8; }
-    .btn-act.primary { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
-    .btn-act.primary:hover { background:#1e40af; color:#fff; }
-
     .info-banner { background:linear-gradient(135deg,#eff6ff,#dbeafe); border:1px solid #bfdbfe; border-radius:12px; padding:14px 18px; margin-bottom:16px; font-size:13px; color:#1e40af; display:flex; align-items:center; gap:10px; }
 
     .bulk-bar { background:#f8f9fb; border:1px solid #e9ecef; border-radius:10px; padding:10px 16px; margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
@@ -75,15 +52,15 @@
 {{-- Header --}}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div class="d-flex align-items-center gap-3">
-        <div style="width:42px;height:42px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center">
-            <i class="bi bi-pencil-square" style="font-size:20px;color:#1d4ed8"></i>
+        <div class="icon-wrap">
+            <i class="bi bi-pencil-square"></i>
         </div>
         <div>
             <h5 class="fw-semibold mb-0">Input Absensi</h5>
             <p class="text-muted mb-0" style="font-size:13px">Catat kehadiran mahasiswa per kelas dan tanggal</p>
         </div>
     </div>
-    <a href="{{ route('kehadiran.index') }}" class="btn-act">
+    <a href="{{ route('kehadiran.index') }}" class="btn-action">
         <i class="bi bi-arrow-left"></i> Kembali
     </a>
 </div>
@@ -113,7 +90,7 @@
                        onchange="document.getElementById('filterForm').submit()">
             </div>
             <div class="col-md-3 d-flex align-items-end">
-                <button type="submit" class="btn-act primary w-100 justify-content-center">
+                <button type="submit" class="btn-submit w-100 justify-content-center">
                     <i class="bi bi-funnel"></i> Tampilkan
                 </button>
             </div>
@@ -223,10 +200,10 @@
             </div>
 
             <div style="padding:16px 20px;border-top:1px solid #f0f0f0;display:flex;gap:8px;justify-content:flex-end">
-                <a href="{{ route('kehadiran.index') }}" class="btn-act">
+                <a href="{{ route('kehadiran.index') }}" class="btn-action">
                     <i class="bi bi-x-lg"></i> Batal
                 </a>
-                <button type="submit" class="btn-act primary">
+                <button type="submit" class="btn-submit">
                     <i class="bi bi-check-lg"></i> Simpan Absensi
                 </button>
             </div>
@@ -234,16 +211,16 @@
     </form>
 
     @else
-    <div style="background:#fff;border:1px solid #e9ecef;border-radius:16px;padding:48px;text-align:center;color:#adb5bd">
-        <i class="bi bi-people" style="font-size:36px;display:block;margin-bottom:10px;opacity:.4"></i>
-        <p style="font-size:13px;margin:0">Belum ada mahasiswa terdaftar di kelas ini.</p>
+    <div class="empty-state">
+        <i class="bi bi-people"></i>
+        <p>Belum ada mahasiswa terdaftar di kelas ini.</p>
     </div>
     @endif
 
 @else
-<div style="background:#fff;border:1px solid #e9ecef;border-radius:16px;padding:60px;text-align:center;color:#adb5bd">
-    <i class="bi bi-calendar-check" style="font-size:40px;display:block;margin-bottom:12px;opacity:.3"></i>
-    <p style="font-size:14px;margin:0">Pilih kelas dan tanggal untuk mulai input absensi</p>
+<div class="empty-state">
+    <i class="bi bi-calendar-check"></i>
+    <p>Pilih kelas dan tanggal untuk mulai input absensi</p>
 </div>
 @endif
 

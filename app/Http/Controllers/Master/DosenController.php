@@ -48,19 +48,19 @@ class DosenController extends Controller
             'inactive' => Dosen::where('status', 'Inactive')->count(),
         ];
 
-        return view('master.dosen.Index', compact('dosen', 'programStudi', 'stats'));
+        return view('master.dosen.index', compact('dosen', 'programStudi', 'stats'));
     }
 
     public function create()
     {
         $programStudi = ProgramStudi::orderBy('nama_prodi')->get();
 
-        $availableUsers = User::where('role', 'Dosen')
+        $availableUsers = User::whereRaw('LOWER(role) = ?', ['dosen'])
             ->whereDoesntHave('dosen')
             ->orderBy('name')
             ->get();
 
-        return view('master.dosen.Create', compact('programStudi', 'availableUsers'));
+        return view('master.dosen.create', compact('programStudi', 'availableUsers'));
     }
 
     public function store(Request $request)
@@ -93,7 +93,7 @@ class DosenController extends Controller
                     'name' => $validated['nama'],
                     'email' => $validated['email'],
                     'password' => Hash::make($validated['password']),
-                    'role' => 'Dosen',
+                    'role' => 'dosen',
                     'status' => $validated['status'],
                 ]);
 
@@ -136,7 +136,7 @@ class DosenController extends Controller
 
         $programStudi = ProgramStudi::orderBy('nama_prodi')->get();
 
-        return view('master.dosen.Edit', compact('dosen', 'programStudi'));
+        return view('master.dosen.edit', compact('dosen', 'programStudi'));
     }
 
     public function update(Request $request, Dosen $dosen)

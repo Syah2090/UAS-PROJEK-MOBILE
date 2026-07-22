@@ -2,59 +2,9 @@
 
 @section('title', 'Edit Kelas')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-@endsection
-
 @push('styles')
 <style>
-    .icon-wrap {
-        width: 42px; height: 42px;
-        background: #fef3c7;
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 20px; color: #d97706; }
-
+    /* ── Breadcrumb ── */
     .breadcrumb-wrap {
         display: flex; align-items: center; gap: 6px;
         font-size: 12px; color: #6c757d; margin-bottom: 4px;
@@ -76,18 +26,7 @@
     .edit-banner i { font-size: 16px; flex-shrink: 0; }
     .edit-banner strong { font-weight: 600; }
 
-    /* ── Form card ── */
-    .form-card {
-        background: #fff;
-        border: 1px solid #e9ecef;
-        border-radius: 16px;
-        overflow: hidden;
-    }
-    .form-card-header {
-        padding: 16px 24px;
-        border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; gap: 10px;
-    }
+    /* ── Form card icon / header extras ── */
     .form-card-header-icon {
         width: 32px; height: 32px;
         background: #fef3c7; border-radius: 8px;
@@ -97,7 +36,6 @@
     .form-card-header-icon i { font-size: 15px; color: #d97706; }
     .form-card-header-title  { font-size: 13px; font-weight: 600; color: #212529; }
     .form-card-header-sub    { font-size: 11px; color: #6c757d; margin-top: 1px; }
-    .form-card-body { padding: 20px 24px 24px; }
 
     /* ── Form controls ── */
     .form-label-custom {
@@ -254,36 +192,6 @@
     }
     .changed-dot.show { opacity: 1; }
 
-    /* ── Buttons ── */
-    .btn-submit {
-        background: #d97706; color: #fff;
-        border: none; border-radius: 8px;
-        padding: 0 28px; font-size: 14px; font-weight: 500;
-        height: 42px; display: inline-flex; align-items: center; gap: 7px;
-        transition: background .15s; cursor: pointer;
-    }
-    .btn-submit:hover { background: #b45309; }
-    .btn-cancel {
-        background: #fff; color: #6c757d;
-        border: 1px solid #dee2e6; border-radius: 8px;
-        padding: 0 20px; font-size: 14px;
-        height: 42px; display: inline-flex; align-items: center; gap: 7px;
-        text-decoration: none; transition: background .15s;
-    }
-    .btn-cancel:hover { background: #f8fafc; color: #495057; }
-
-    /* ── Alert error ── */
-    .alert-error {
-        background: #fef2f2; border: 1px solid #fecaca;
-        border-radius: 10px; padding: 12px 16px;
-        font-size: 13px; color: #991b1b;
-        display: flex; gap: 10px; align-items: flex-start;
-        margin-bottom: 20px;
-    }
-    .alert-error i { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-    .alert-error ul { margin: 4px 0 0 0; padding-left: 16px; }
-    .alert-error ul li { margin-bottom: 2px; }
-
     /* ── Meta info ── */
     .meta-info {
         display: flex; gap: 16px; flex-wrap: wrap;
@@ -298,7 +206,7 @@
 {{-- Page Header --}}
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
     <div class="d-flex align-items-center gap-3">
-        <div class="icon-wrap">
+        <div class="icon-wrap" style="background:#fef3c7;color:#d97706">
             <i class="bi bi-pencil-square"></i>
         </div>
         <div>
@@ -744,10 +652,10 @@
                 <div class="section-divider mt-3"></div>
 
                 <div class="d-flex flex-column gap-2">
-                    <button type="submit" class="btn-submit w-100 justify-content-center" id="btnSubmit">
+                    <button type="submit" class="btn-update w-100 justify-content-center" id="btnSubmit">
                         <i class="bi bi-check-lg"></i> Simpan Perubahan
                     </button>
-                    <a href="{{ route('kelas.show', $kelas->id) }}" class="btn-cancel w-100 justify-content-center">
+                    <a href="{{ route('kelas.show', $kelas->id) }}" class="btn-action w-100 justify-content-center">
                         <i class="bi bi-eye"></i> Lihat Detail
                     </a>
                     <a href="{{ route('kelas.index') }}" class="btn-cancel w-100 justify-content-center">

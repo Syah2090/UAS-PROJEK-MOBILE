@@ -50,6 +50,16 @@ class MataKuliah extends Model
         return $this->hasMany(Kelas::class, 'mata_kuliah_id');
     }
 
+    public function prasyarat()
+    {
+        return $this->belongsToMany(MataKuliah::class, 'mata_kuliah_prasyarat', 'mata_kuliah_id', 'prasyarat_id');
+    }
+
+    public function diprasyarati()
+    {
+        return $this->belongsToMany(MataKuliah::class, 'mata_kuliah_prasyarat', 'prasyarat_id', 'mata_kuliah_id');
+    }
+
     // ── Scopes ─────────────────────────────────────────────────
 
     public function scopeTipe($query, string $tipe)

@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Master\Mahasiswa;
+use App\Models\Master\Dosen;
+use App\Models\Master\MataKuliah;
+use App\Models\Master\ProgramStudi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,7 +14,14 @@ class AuthController extends Controller
     // Tampilkan halaman login
     public function showLogin()
     {
-        return view('auth.login');
+        $stats = [
+            'mahasiswa'   => Mahasiswa::count(),
+            'mata_kuliah' => MataKuliah::count(),
+            'dosen'       => Dosen::count(),
+            'prodi'       => ProgramStudi::count(),
+        ];
+
+        return view('auth.login', compact('stats'));
     }
 
     // Proses login

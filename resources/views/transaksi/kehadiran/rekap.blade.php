@@ -2,47 +2,6 @@
 
 @section('title', 'Rekap Kehadiran — ' . $kelas->kode_kelas)
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-    <a href="{{ route('kehadiran.index') }}"
-       class="nav-link-item {{ request()->routeIs('kehadiran.*') ? 'active' : '' }}">
-        <i class="bi bi-calendar-check"></i> Kehadiran
-    </a>
-    @if(auth()->user()->role === 'admin')
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
     .hero-card {
@@ -129,19 +88,6 @@
         font-size: 11px; font-weight: 700; flex-shrink: 0;
         background: #dbeafe; color: #1e40af;
     }
-
-    .btn-action {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 8px 16px; border-radius: 9px; font-size: 13px;
-        text-decoration: none; border: 1px solid #dee2e6;
-        background: #fff; color: #495057; transition: all .15s; cursor: pointer;
-    }
-    .btn-action:hover { background: #dbeafe; border-color: #1d4ed8; color: #1d4ed8; }
-    .btn-action.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .btn-action.primary:hover { background: #1e40af; color: #fff; }
-
-    .empty-state { text-align: center; padding: 48px 20px; color: #9ca3af; }
-    .empty-state i { font-size: 36px; opacity: .3; display: block; margin-bottom: 10px; }
 </style>
 @endpush
 
@@ -287,8 +233,8 @@
                     $iz = $records->where('status','Izin')->count();
                     $s = $records->where('status','Sakit')->count();
                     $a = $records->where('status','Alpha')->count();
-                    $total = $tanggalList->count();
-                    $pct = $total > 0 ? round($h / $total * 100) : 0;
+                    $totalRecorded = $h + $iz + $s + $a;
+                    $pct = $totalRecorded > 0 ? round($h / $totalRecorded * 100) : 0;
                     [$bg, $fg] = explode('|', $avatarColors[$i % count($avatarColors)]);
                 @endphp
                 <tr>

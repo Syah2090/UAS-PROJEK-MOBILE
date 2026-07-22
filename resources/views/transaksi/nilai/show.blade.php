@@ -2,34 +2,10 @@
 
 @section('title', 'Detail Nilai')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}" class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="{{ route('tugas.index') }}" class="nav-link-item {{ request()->routeIs('tugas.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-text"></i> Tugas
-    </a>
-    <a href="{{ route('pengumpulan-tugas.index') }}" class="nav-link-item {{ request()->routeIs('pengumpulan-tugas.*') ? 'active' : '' }}">
-        <i class="bi bi-upload"></i> Pengumpulan
-    </a>
-    <a href="{{ route('nilai.index') }}" class="nav-link-item {{ request()->routeIs('nilai.*') ? 'active' : '' }}">
-        <i class="bi bi-award"></i> Nilai
-    </a>
-    @if(auth()->user()?->role === 'admin')
-    <a href="{{ route('users.index') }}" class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-    @endif
-@endsection
-
 @push('styles')
 <style>
-    .form-card { background:#fff;border:1px solid #e9ecef;border-radius:16px;overflow:hidden; }
-    .form-card-header { padding:18px 24px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:10px; }
     .form-card-icon { width:34px;height:34px;border-radius:10px;background:#dbeafe;display:flex;align-items:center;justify-content:center; }
     .form-card-icon i { color:#1d4ed8;font-size:15px; }
-    .form-card-title { font-size:14px;font-weight:600;color:#212529; }
-    .form-card-body { padding:24px; }
 
     /* Detail Row */
     .detail-row { display:flex;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f8f9fa; }
@@ -67,14 +43,6 @@
     .nilai-hero-number { font-size:48px;font-weight:800;line-height:1; }
     .nilai-hero-label  { font-size:12px;opacity:.7;margin-top:4px; }
     .nilai-hero-right  { text-align:right; }
-
-    .btn-action { display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid #dee2e6;background:#fff;color:#495057;transition:all .15s;cursor:pointer;font-weight:500; }
-    .btn-action:hover { background:#f1f5f9;color:#212529; }
-    .btn-action.primary { background:#1d4ed8;color:#fff;border-color:#1d4ed8; }
-    .btn-action.primary:hover { background:#1e40af;color:#fff; }
-    .btn-action.danger  { background:#fee2e2;color:#991b1b;border-color:#fecaca; }
-    .btn-action.danger:hover { background:#fecaca;color:#7f1d1d; }
-    .btn-action.secondary { background:#f8fafc;color:#374151;border-color:#dee2e6; }
 </style>
 @endpush
 

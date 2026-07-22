@@ -19,7 +19,6 @@ class AppServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom([
             database_path('migrations/master'),
             database_path('migrations/transaksi'),
-            database_path('migrations/toko'),
         ]);
     }
 }

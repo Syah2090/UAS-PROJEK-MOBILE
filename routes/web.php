@@ -9,22 +9,36 @@ use App\Http\Controllers\Master\MataKuliahController;
 use App\Http\Controllers\Master\ProgramStudiController;
 use App\Http\Controllers\Master\RuangController;
 use App\Http\Controllers\Master\UserController;
-// use App\Http\Controllers\Toko\PelangganController;
-// use App\Http\Controllers\Toko\TransaksiController;
-// use App\Http\Controllers\Toko\ProdukController;
 use App\Http\Controllers\Transaksi\KelasController;
 use App\Http\Controllers\Transaksi\KrsController;
 use App\Http\Controllers\Transaksi\KehadiranController;
 use App\Http\Controllers\Transaksi\TugasController;
 use App\Http\Controllers\Transaksi\PengumpulanTugasController;
 use App\Http\Controllers\Transaksi\NilaiController;
+use App\Http\Controllers\Transaksi\KelayakanController;
+use App\Http\Controllers\Transaksi\ManajemenBelajarController;
+use App\Http\Controllers\DashboardSettingController;
+use App\Models\Master\Mahasiswa;
+use App\Models\Master\Dosen;
+use App\Models\Master\MataKuliah;
+use App\Models\Master\ProgramStudi;
+use App\Models\Transaksi\Kelas;
 
 /*
 |--------------------------------------------------------------------------
 | PUBLIC
 |--------------------------------------------------------------------------
 */
-Route::get('/', fn() => redirect('/login'));
+Route::get('/', function () {
+    $stats = [
+        'mahasiswa'   => Mahasiswa::count(),
+        'dosen'       => Dosen::count(),
+        'mata_kuliah' => MataKuliah::count(),
+        'prodi'       => ProgramStudi::count(),
+        'kelas'       => Kelas::count(),
+    ];
+    return view('landing', compact('stats'));
+})->name('landing');
 Route::get('/halaman-satu', fn() => view('halaman-satu'))->name('halaman-satu');
 Route::get('/halaman-2',    fn() => view('halaman-2'))->name('halaman-2');
 Route::get('/pasar',        fn() => view('pasar.utama'))->name('pasar');
@@ -52,6 +66,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('pengumpulan-tugas/saya',                     [PengumpulanTugasController::class, 'indexMahasiswa'])->name('pengumpulan-tugas.mahasiswa');
     Route::get('pengumpulan-tugas/saya/create',              [PengumpulanTugasController::class, 'create'])->name('pengumpulan-tugas.create.mahasiswa');
     Route::post('pengumpulan-tugas/saya',                    [PengumpulanTugasController::class, 'store'])->name('pengumpulan-tugas.store.mahasiswa');
+    Route::get('pengumpulan-tugas/saya/{pengumpulan_tugas}/download', [PengumpulanTugasController::class, 'download'])->whereNumber('pengumpulan_tugas')->name('pengumpulan-tugas.download.mahasiswa');
     Route::get('pengumpulan-tugas/saya/{pengumpulan_tugas}', [PengumpulanTugasController::class, 'showMahasiswa'])->name('pengumpulan-tugas.show.mahasiswa');
     Route::get('kehadiran/saya',                             [KehadiranController::class, 'indexMahasiswa'])->name('kehadiran.mahasiswa');
     Route::get('nilai/saya',                                 [NilaiController::class, 'indexMahasiswa'])->name('nilai.mahasiswa');
@@ -71,7 +86,8 @@ Route::middleware(['auth', 'role:admin,operator,dosen,mahasiswa'])->group(functi
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('tugas/{tugas}', [TugasController::class, 'show'])->whereNumber('tugas')->name('tugas.show');
     Route::get('pengumpulan-tugas', [PengumpulanTugasController::class, 'index'])->name('pengumpulan-tugas.index');
-    Route::get('pengumpulan-tugas/{pengumpulan_tugas}', [PengumpulanTugasController::class, 'show'])->name('pengumpulan-tugas.show');
+    Route::get('pengumpulan-tugas/{pengumpulan_tugas}/download', [PengumpulanTugasController::class, 'download'])->name('pengumpulan-tugas.download');
+    Route::get('pengumpulan-tugas/{pengumpulan_tugas}', [PengumpulanTugasController::class, 'show'])->whereNumber('pengumpulan_tugas')->name('pengumpulan-tugas.show');
 
     // Mata Kuliah — semua role termasuk mahasiswa boleh lihat daftar & detail.
     // Sengaja dipisah dari resource mata-kuliah di bawah, yang hanya
@@ -109,6 +125,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+    // ── Dashboard Settings ─────────────────────────────────────────────────
+    Route::get('/dashboard/settings', [DashboardSettingController::class, 'index'])->name('dashboard.settings');
+    Route::put('/dashboard/settings', [DashboardSettingController::class, 'update'])->name('dashboard.settings.update');
+
     // ── Mahasiswa CRUD ────────────────────────────────────────────────────
     Route::get('/Create-Mahasiswa',        [MahasiswaController::class, 'create'])->name('Create-Mahasiswa');
     Route::post('/Simpan-Mahasiswa',       [MahasiswaController::class, 'store'])->name('store-Mahasiswa');
@@ -130,6 +150,8 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
     // di-except juga 'index' dan 'show' (sebelumnya sudah begitu).
     Route::resource('mata-kuliah',   MataKuliahController::class)
         ->except(['index', 'show'])->parameters(['mata-kuliah'   => 'mata_kuliah']);
+    Route::get('mata-kuliah/{mata_kuliah}/prasyarat/edit',   [MataKuliahController::class, 'editPrasyarat'])->name('mata-kuliah.prasyarat.edit');
+    Route::put('mata-kuliah/{mata_kuliah}/prasyarat',        [MataKuliahController::class, 'updatePrasyarat'])->name('mata-kuliah.prasyarat.update');
     Route::resource('kelas',         KelasController::class)
         ->except(['index', 'show'])->parameters(['kelas'         => 'kelas']);
     Route::resource('ruang',         RuangController::class)
@@ -201,6 +223,21 @@ Route::middleware(['auth', 'role:admin,dosen'])->group(function () {
     Route::get('nilai/{nilai}/edit', [NilaiController::class, 'edit'])->name('nilai.edit');
     Route::put('nilai/{nilai}',      [NilaiController::class, 'update'])->name('nilai.update');
     Route::delete('nilai/{nilai}',   [NilaiController::class, 'destroy'])->name('nilai.destroy');
+
+    // ── Kelayakan Semester Depan ──────────────────────────────────────────
+    Route::get('kelayakan',                          [KelayakanController::class, 'index'])->name('kelayakan.index');
+    Route::post('kelayakan/{mahasiswa}/keputusan',   [KelayakanController::class, 'keputusan'])->name('kelayakan.keputusan');
+
+    // ── Manajemen Belajar (Fuzzy) ────────────────────────────────────────
+    Route::get('manajemen-belajar',                       [ManajemenBelajarController::class, 'index'])->name('manajemen-belajar.index');
+    Route::get('manajemen-belajar/create',                [ManajemenBelajarController::class, 'create'])->name('manajemen-belajar.create');
+    Route::post('manajemen-belajar',                      [ManajemenBelajarController::class, 'store'])->name('manajemen-belajar.store');
+    Route::post('manajemen-belajar/hitung-ulang',         [ManajemenBelajarController::class, 'hitungUlang'])->name('manajemen-belajar.hitung-ulang');
+    Route::get('manajemen-belajar/fetch-data',            [ManajemenBelajarController::class, 'fetchData'])->name('manajemen-belajar.fetch-data');
+    Route::get('manajemen-belajar/{fuzzyManajemenBelajar}', [ManajemenBelajarController::class, 'show'])->name('manajemen-belajar.show');
+    Route::get('manajemen-belajar/{fuzzyManajemenBelajar}/edit', [ManajemenBelajarController::class, 'edit'])->name('manajemen-belajar.edit');
+    Route::put('manajemen-belajar/{fuzzyManajemenBelajar}', [ManajemenBelajarController::class, 'update'])->name('manajemen-belajar.update');
+    Route::delete('manajemen-belajar/{fuzzyManajemenBelajar}', [ManajemenBelajarController::class, 'destroy'])->name('manajemen-belajar.destroy');
 });
 
 /*
@@ -226,12 +263,3 @@ Route::middleware(['auth', 'role:admin,operator,dosen'])->group(function () {
     Route::get('program-studi',                 [ProgramStudiController::class, 'index'])->name('program-studi.index');
     Route::get('program-studi/{program_studi}', [ProgramStudiController::class, 'show'])->name('program-studi.show');
 });
-
-/*
-|--------------------------------------------------------------------------
-| TOKO APP — dinonaktifkan sementara
-|--------------------------------------------------------------------------
-*/
-// Route::resource('pelanggan', PelangganController::class);
-// Route::resource('transaksi', TransaksiController::class);
-// Route::resource('produk',    ProdukController::class);

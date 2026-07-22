@@ -4,22 +4,6 @@
 
 @push('styles')
 <style>
-    .icon-wrap {
-        width: 42px; height: 42px; background: #dbeafe;
-        border-radius: 12px; display: flex;
-        align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 20px; color: #1d4ed8; }
-
-    .stat-card {
-        background: #fff; border: 1px solid #e9ecef;
-        border-radius: 16px; padding: 18px 20px;
-    }
-    .stat-label { font-size: 11px; font-weight: 500; text-transform: uppercase;
-        letter-spacing: .06em; color: #6c757d; margin-bottom: 6px; }
-    .stat-value { font-size: 24px; font-weight: 600; color: #212529; }
-    .stat-sub   { font-size: 11px; margin-top: 4px; color: #6c757d; }
-
     .tbl-wrap {
         background: #fff; border: 1px solid #e9ecef;
         border-radius: 16px; overflow: hidden;
@@ -39,13 +23,11 @@
     .tbl-wrap tbody tr:last-child td { border-bottom: none; }
     .tbl-wrap tbody tr:hover td { background: #f8fafc; }
 
-    .badge-pill {
-        font-size: 11px; font-weight: 500;
-        padding: 3px 10px; border-radius: 100px;
-        display: inline-flex; align-items: center; gap: 4px;
-    }
-    .badge-Active   { background: #dcfce7; color: #166534; }
-    .badge-Inactive { background: #fee2e2; color: #991b1b; }
+    .badge-fuzzy-Lulus       { background: #e0f2fe; color: #075985; }
+    .badge-fuzzy-Konsultasi  { background: #fff7ed; color: #9a3412; }
+    .badge-fuzzy-Tidak_Lulus { background: #fef2f2; color: #991b1b; }
+
+    .badge-Tidak_Lulus { background: #fee2e2; color: #991b1b; }
 
     .info-banner {
         background: #eff6ff; border: 1px solid #bfdbfe;
@@ -54,12 +36,12 @@
         font-size: 13px; color: #1e40af; margin-bottom: 20px;
     }
 
-    .empty-state {
-        background: #fff; border: 1px solid #e9ecef;
-        border-radius: 16px; padding: 60px 20px;
-        text-align: center; color: #9ca3af;
+    .warning-banner {
+        background: #fef3c7; border: 1px solid #fcd34d;
+        border-radius: 12px; padding: 12px 16px;
+        display: flex; align-items: center; gap: 10px;
+        font-size: 13px; color: #92400e; margin-bottom: 20px;
     }
-    .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: .4; }
 </style>
 @endpush
 
@@ -91,27 +73,63 @@
     {{ $pageDescription ?? 'Ini adalah daftar mata kuliah yang telah kamu daftarkan. Hubungi admin jika ada kesalahan data.' }}
 </div>
 
-{{-- Stat Cards --}}
+{{-- Eligibility Warning --}}
+@if(!in_array($mahasiswa->semester + 1, $semesterOptions))
+<div class="warning-banner">
+    <i class="bi bi-exclamation-triangle-fill" style="font-size:16px;flex-shrink:0"></i>
+    <div>
+        <strong>Peringatan:</strong> Anda belum memenuhi syarat untuk mengambil mata kuliah semester {{ $mahasiswa->semester + 1 }}.
+        @if(isset($kelayakan) && $kelayakan && $kelayakan->keputusan === 'Konsultasi')
+            Status kelayakan Anda: <strong>Konsultasi</strong>. Silakan hubungi dosen pembimbing.
+        @elseif(isset($kelayakan) && $kelayakan && $kelayakan->keputusan === 'Tidak_Lulus')
+            Status kelayakan Anda: <strong>Tidak Lulus</strong>. Silakan konsultasi dengan dosen.
+        @else
+            Silakan periksa kelayakan Anda di bawah.
+        @endif
+    </div>
+</div>
+@endif
+
+{{-- Semester Filter + Fuzzy Rekomendasi --}}
 <div class="row g-3 mb-4">
-    <div class="col-6 col-md-4">
+    <div class="col-md-5">
         <div class="stat-card">
-            <div class="stat-label">{{ $pageTitle === 'Kelas Saya' ? 'Total Kelas Aktif' : 'Total KRS' }}</div>
-            <div class="stat-value">{{ $stats['total'] }}</div>
-            <div class="stat-sub">{{ $pageTitle === 'Kelas Saya' ? 'Hanya KRS aktif' : 'Mata kuliah diambil' }}</div>
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#6c757d;margin-bottom:6px">Lihat Kelayakan Semester</div>
+            <form method="GET">
+                <select name="semester" class="form-select form-select-sm" onchange="this.form.submit()" style="max-width:260px">
+                    @foreach($semesterOptions as $sem)
+                    <option value="{{ $sem }}" {{ (int)$semesterDipilih === (int)$sem ? 'selected' : '' }}>
+                        Semester {{ $sem }} {{ $sem === $mahasiswa->semester + 1 ? '(Mendatang)' : '' }}
+                    </option>
+                    @endforeach
+                </select>
+            </form>
         </div>
     </div>
-    <div class="col-6 col-md-4">
-        <div class="stat-card">
-            <div class="stat-label">Aktif</div>
-            <div class="stat-value text-success">{{ $stats['active'] }}</div>
-            <div class="stat-sub">Sedang aktif</div>
-        </div>
-    </div>
-    <div class="col-6 col-md-4">
-        <div class="stat-card">
-            <div class="stat-label">Tidak Aktif</div>
-            <div class="stat-value text-danger">{{ $stats['inactive'] }}</div>
-            <div class="stat-sub">Ditangguhkan</div>
+    <div class="col-md-7">
+        <div class="stat-card d-flex flex-wrap gap-4">
+            <div>
+                <div class="stat-label">IPK</div>
+                <div class="stat-value" style="font-size:20px">{{ number_format($ipk, 2) }}</div>
+            </div>
+            <div>
+                <div class="stat-label">SKS Lulus</div>
+                <div class="stat-value" style="font-size:20px">{{ $sksLulus }} <span style="font-size:13px;color:#6c757d">/ {{ $totalSks }} ({{ $sksPct }}%)</span></div>
+            </div>
+            <div>
+                <div class="stat-label">Rekomendasi Fuzzy</div>
+                <div>
+                    @if(isset($kelayakan) && $kelayakan && $kelayakan->keputusan)
+                        <span class="badge-pill badge-{{ $kelayakan->keputusan }}">● {{ $kelayakan->keputusan === 'Lulus' ? 'Lulus' : ($kelayakan->keputusan === 'Konsultasi' ? 'Konsultasi' : 'Tidak Lulus') }}</span>
+                        <div style="font-size:10px;color:#6c757d;margin-top:2px">Keputusan dosen</div>
+                    @else
+                        <span class="badge-pill badge-fuzzy-{{ $hasilFuzzy['rekomendasi'] }}">
+                            ● {{ $hasilFuzzy['rekomendasi'] === 'Lulus' ? 'Lulus' : ($hasilFuzzy['rekomendasi'] === 'Konsultasi' ? 'Konsultasi' : 'Tidak Lulus') }}
+                        </span>
+                        <div style="font-size:10px;color:#6c757d;margin-top:2px">Skor: {{ $hasilFuzzy['score'] }}</div>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
 </div>

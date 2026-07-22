@@ -6,33 +6,71 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaksi\Nilai;
 use App\Models\Transaksi\Krs;
-use App\Models\Master\Mahasiswa; // ✅ TAMBAH
+use App\Models\Master\Mahasiswa;
+use App\Models\Master\MataKuliah;
 
 class NilaiController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $nilai = Nilai::with([
+        $semester = $request->input('semester');
+
+        $query = Nilai::with([
                 'krs.mahasiswa', 
                 'krs.kelas.mataKuliah',
                 'krs.kelas.dosen'
-            ])
-            ->latest()
-            ->paginate(15);
+            ]);
 
-        $totalKrs = Krs::count();
-        $totalDinilai = Nilai::count();
+        if ($semester) {
+            $query->whereHas('krs.kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('krs_id')) {
+            $query->where('krs_id', $request->krs_id);
+        }
+
+        if ($request->filled('mahasiswa')) {
+            $query->whereHas('krs', fn($q) => $q->where('mahasiswa_nim', $request->mahasiswa));
+        }
+
+        $nilai = $query->latest()->paginate(15)->withQueryString();
+
+        $krsQuery = Krs::query();
+        $nilaiQuery = Nilai::query();
+        if ($semester) {
+            $krsQuery->whereHas('kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+            $nilaiQuery->whereHas('krs.kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+
+        $totalKrs = $krsQuery->count();
+        $totalDinilai = $nilaiQuery->count();
 
         $stats = [
             'total'          => $totalDinilai,
-            'lulus'          => Nilai::where('status', 'Lulus')->count(),
-            'tidak_lulus'    => Nilai::where('status', 'Tidak Lulus')->count(),
+            'lulus'          => (clone $nilaiQuery)->where('status', 'Lulus')->count(),
+            'tidak_lulus'    => (clone $nilaiQuery)->where('status', 'Tidak Lulus')->count(),
             'belum_dinilai'  => $totalKrs - $totalDinilai,
         ];
 
-        $krsList = Krs::with(['mahasiswa', 'kelas.mataKuliah'])->get();
+        $krsList = Krs::with(['mahasiswa', 'kelas.mataKuliah'])
+            ->when($semester, fn($q) => $q->whereHas('kelas.mataKuliah', fn($q2) => $q2->where('semester', $semester)))
+            ->when($request->filled('mahasiswa'), fn($q) => $q->where('mahasiswa_nim', $request->mahasiswa))
+            ->get();
 
-        return view('transaksi.nilai.index', compact('nilai', 'stats', 'krsList'));
+        $mahasiswaList = Mahasiswa::orderBy('nama')->get();
+        $semesters = MataKuliah::distinct()->pluck('semester')->sort()->values();
+
+        return view('transaksi.nilai.index', compact('nilai', 'stats', 'krsList', 'mahasiswaList', 'semesters', 'semester'));
     }
 
     public function create()
@@ -50,6 +88,7 @@ class NilaiController extends Controller
 
     public function store(Request $request)
     {
+        abort_unless(in_array(strtolower(auth()->user()->role), ['admin', 'dosen']), 403);
         $request->validate([
             'krs_id'       => 'required|exists:krs,id',
             'nilai_akhir'  => 'required|numeric|min:0|max:100',
@@ -79,6 +118,7 @@ class NilaiController extends Controller
 
     public function update(Request $request, $id)
     {
+        abort_unless(in_array(strtolower(auth()->user()->role), ['admin', 'dosen']), 403);
         $request->validate([
             'krs_id'      => 'required|exists:krs,id',
             'nilai_akhir' => 'required|numeric|min:0|max:100',
@@ -102,6 +142,7 @@ class NilaiController extends Controller
 
     public function destroy($id)
     {
+        abort_unless(in_array(strtolower(auth()->user()->role), ['admin']), 403);
         Nilai::findOrFail($id)->delete();
         return redirect()->route('nilai.index')
             ->with('success', 'Data nilai berhasil dihapus');

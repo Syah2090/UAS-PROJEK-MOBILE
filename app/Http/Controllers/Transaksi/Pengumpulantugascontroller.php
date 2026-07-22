@@ -8,6 +8,7 @@ use App\Models\Transaksi\Tugas;
 use App\Models\Transaksi\Nilai;
 use App\Models\Transaksi\Krs;
 use App\Models\Master\Mahasiswa;
+use App\Models\Master\MataKuliah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
@@ -16,13 +17,31 @@ class PengumpulanTugasController extends Controller
 {
     public function index(Request $request)
     {
-        $tugasList = Tugas::with('kelas.mataKuliah')->orderByDesc('tgl_deadline')->get();
+        $semester = $request->input('semester');
+
+        $tugasQuery = Tugas::with('kelas.mataKuliah')->orderByDesc('tgl_deadline');
+        if ($semester) {
+            $tugasQuery->whereHas('kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+        $tugasList = $tugasQuery->get();
 
         $query = PengumpulanTugas::with(['tugas.kelas.mataKuliah', 'mahasiswa.programStudi'])
                                   ->orderByDesc('tgl_kumpul');
 
+        if ($semester) {
+            $query->whereHas('tugas.kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+
         if ($request->filled('tugas_id')) {
             $query->where('tugas_id', $request->tugas_id);
+        }
+
+        if ($request->filled('mahasiswa_nim')) {
+            $query->where('mahasiswa_nim', $request->mahasiswa_nim);
         }
 
         if (strtolower(trim(auth()->user()->role ?? '')) === 'mahasiswa') {
@@ -39,7 +58,10 @@ class PengumpulanTugasController extends Controller
             'sudah_nilai' => $pengumpulan->whereNotNull('nilai')->count(),
         ];
 
-        return view('transaksi.pengumpulan-tugas.index', compact('pengumpulan', 'tugasList', 'stats'));
+        $semesters = MataKuliah::distinct()->pluck('semester')->sort()->values();
+        $mahasiswaList = Mahasiswa::orderBy('nama')->get();
+
+        return view('transaksi.pengumpulan-tugas.index', compact('pengumpulan', 'tugasList', 'stats', 'semesters', 'semester', 'mahasiswaList'));
     }
 
     public function create()
@@ -71,11 +93,16 @@ class PengumpulanTugasController extends Controller
             'nilai'         => 'nullable|numeric|min:0|max:100',
         ]);
 
-        $exists = PengumpulanTugas::where('tugas_id', $validated['tugas_id'])
+        $existing = PengumpulanTugas::where('tugas_id', $validated['tugas_id'])
                                    ->where('mahasiswa_nim', $validated['mahasiswa_nim'])
-                                   ->exists();
-        if ($exists) {
-            return back()->withErrors(['mahasiswa_nim' => 'Mahasiswa ini sudah mengumpulkan tugas tersebut.'])->withInput();
+                                   ->first();
+
+        if ($existing) {
+            $fileExists = $existing->file_tugas && Storage::disk('public')->exists($existing->file_tugas);
+            if ($fileExists) {
+                return back()->withErrors(['mahasiswa_nim' => 'Mahasiswa ini sudah mengumpulkan tugas tersebut.'])->withInput();
+            }
+            $existing->delete();
         }
 
         if ($request->hasFile('file_tugas')) {
@@ -114,7 +141,10 @@ class PengumpulanTugasController extends Controller
             'sudah_nilai' => $pengumpulan->whereNotNull('nilai')->count(),
         ];
 
-        return view('transaksi.pengumpulan-tugas.index', compact('pengumpulan', 'tugasList', 'stats'))
+        $semesters = MataKuliah::distinct()->pluck('semester')->sort()->values();
+        $semester = null;
+
+        return view('transaksi.pengumpulan-tugas.index', compact('pengumpulan', 'tugasList', 'stats', 'semesters', 'semester'))
             ->with('isMahasiswa', true);
     }
 
@@ -142,6 +172,7 @@ class PengumpulanTugasController extends Controller
 
     public function update(Request $request, PengumpulanTugas $pengumpulan_tugas)
     {
+        abort_unless(in_array(strtolower(auth()->user()->role), ['admin', 'dosen']), 403);
         $validated = $request->validate([
             'nilai'      => 'nullable|numeric|min:0|max:100',
             'file_tugas' => 'nullable|file|max:10240',
@@ -165,6 +196,49 @@ class PengumpulanTugasController extends Controller
                          ->with('success', 'Data berhasil diperbarui.');
     }
 
+    public function download($id)
+    {
+        $pengumpulan_tugas = PengumpulanTugas::findOrFail($id);
+
+        if (strtolower(auth()->user()->role) === 'mahasiswa') {
+            $mahasiswa = Mahasiswa::where('user_id', auth()->id())->firstOrFail();
+            abort_unless($pengumpulan_tugas->mahasiswa_nim === $mahasiswa->nim, 403);
+        }
+
+        if (!$pengumpulan_tugas->file_tugas) {
+            return back()->withErrors(['file' => 'File tugas tidak tersedia.']);
+        }
+
+        $disk = Storage::disk('public');
+        $filePath = $pengumpulan_tugas->file_tugas;
+
+        // Handle path tanpa prefix (data lama dari seeder)
+        if (!$disk->exists($filePath)) {
+            $withPrefix = 'pengumpulan-tugas/' . basename($filePath);
+            if ($disk->exists($withPrefix)) {
+                $filePath = $withPrefix;
+            }
+        }
+
+        // Jika file benar-benar tak wujud, generate placeholder
+        if (!$disk->exists($filePath)) {
+            $filename = basename($filePath);
+            $tugasJudul = $pengumpulan_tugas->tugas->judul_tugas ?? 'Tugas';
+            $namaMhs = $pengumpulan_tugas->mahasiswa->nama ?? $pengumpulan_tugas->mahasiswa_nim;
+            $content = "=== FILE CONTOH ===\n"
+                     . "Tugas: {$tugasJudul}\n"
+                     . "Mahasiswa: {$namaMhs}\n"
+                     . "NIM: {$pengumpulan_tugas->mahasiswa_nim}\n"
+                     . "Tanggal Kumpul: {$pengumpulan_tugas->tgl_kumpul}\n"
+                     . "Status: {$pengumpulan_tugas->status}\n\n"
+                     . "File ini adalah placeholder. File asli belum diupload.";
+            $filePath = 'pengumpulan-tugas/' . $filename;
+            $disk->put($filePath, $content);
+        }
+
+        return $disk->download($filePath, basename($filePath));
+    }
+
     public function destroy(PengumpulanTugas $pengumpulan_tugas)
     {
         if ($pengumpulan_tugas->file_tugas) {
@@ -177,6 +251,7 @@ class PengumpulanTugasController extends Controller
 
     public function inputNilai(Request $request, PengumpulanTugas $pengumpulan_tugas)
     {
+        abort_unless(in_array(strtolower(auth()->user()->role), ['admin', 'dosen']), 403);
         $request->validate([
             'nilai' => 'required|numeric|min:0|max:100',
         ]);

@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Transaksi\Kehadiran;
 use App\Models\Transaksi\Kelas;
 use App\Models\Master\Mahasiswa;
+use App\Models\Master\MataKuliah;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class KehadiranController extends Controller
@@ -16,19 +18,66 @@ class KehadiranController extends Controller
      */
     public function index(Request $request)
     {
-        $kelas = Kelas::with(['mataKuliah', 'dosen'])
-                      ->orderBy('kode_kelas')
-                      ->get();
+        $semester = $request->input('semester');
+        $mahasiswaNim = $request->input('mahasiswa_nim');
+
+        $kelasQuery = Kelas::with(['mataKuliah', 'dosen'])
+                           ->orderBy('kode_kelas');
+
+        if ($semester) {
+            $kelasQuery->whereHas('mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+
+        if ($mahasiswaNim) {
+            $kelasQuery->whereHas('krs', function ($q) use ($mahasiswaNim) {
+                $q->where('mahasiswa_nim', $mahasiswaNim);
+            });
+        }
+
+        $kelas = $kelasQuery->get();
+
+        $kehadiranQuery = Kehadiran::query();
+        if ($semester) {
+            $kehadiranQuery->whereHas('kelas.mataKuliah', function ($q) use ($semester) {
+                $q->where('semester', $semester);
+            });
+        }
+        if ($mahasiswaNim) {
+            $kehadiranQuery->where('mahasiswa_nim', $mahasiswaNim);
+        }
+
+        $totalDates = (clone $kehadiranQuery)->pluck('tanggal')->unique()->count();
+        $hadirPairs = (clone $kehadiranQuery)->where('status', 'Hadir')
+                                             ->get(['tanggal', 'mahasiswa_nim'])
+                                             ->map(fn($r) => $r->tanggal . '|' . $r->mahasiswa_nim)
+                                             ->unique()->count();
+        $izinPairs = (clone $kehadiranQuery)->where('status', 'Izin')
+                                            ->get(['tanggal', 'mahasiswa_nim'])
+                                            ->map(fn($r) => $r->tanggal . '|' . $r->mahasiswa_nim)
+                                            ->unique()->count();
+        $sakitPairs = (clone $kehadiranQuery)->where('status', 'Sakit')
+                                             ->get(['tanggal', 'mahasiswa_nim'])
+                                             ->map(fn($r) => $r->tanggal . '|' . $r->mahasiswa_nim)
+                                             ->unique()->count();
+        $alphaPairs = (clone $kehadiranQuery)->where('status', 'Alpha')
+                                             ->get(['tanggal', 'mahasiswa_nim'])
+                                             ->map(fn($r) => $r->tanggal . '|' . $r->mahasiswa_nim)
+                                             ->unique()->count();
 
         $stats = [
-            'total'  => Kehadiran::count(),
-            'hadir'  => Kehadiran::where('status', 'Hadir')->count(),
-            'izin'   => Kehadiran::where('status', 'Izin')->count(),
-            'sakit'  => Kehadiran::where('status', 'Sakit')->count(),
-            'alpha'  => Kehadiran::where('status', 'Alpha')->count(),
+            'total'  => $totalDates,
+            'hadir'  => $hadirPairs,
+            'izin'   => $izinPairs,
+            'sakit'  => $sakitPairs,
+            'alpha'  => $alphaPairs,
         ];
 
-        return view('transaksi.kehadiran.index', compact('kelas', 'stats'));
+        $semesters = MataKuliah::distinct()->pluck('semester')->sort()->values();
+        $mahasiswaList = Mahasiswa::orderBy('nama')->get();
+
+        return view('transaksi.kehadiran.index', compact('kelas', 'stats', 'semesters', 'semester', 'mahasiswaList'));
     }
 
     /**

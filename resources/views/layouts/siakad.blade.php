@@ -6,9 +6,16 @@
     <title>SiAkad — @yield('title')</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('css/sia-design.css') }}" rel="stylesheet">
+    <script>
+        (function(){
+            var t = localStorage.getItem('sia_theme');
+            if(t === 'dark') document.documentElement.classList.add('dark');
+        })();
+    </script>
     <style>
         * { box-sizing: border-box; }
-        body { background: #f8fafc; margin: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--sia-bg, #f8fafc); margin: 0; font-family: 'Segoe UI', sans-serif; transition: background .3s, color .3s; }
 
         .app-layout { display: flex; min-height: 100vh; }
 
@@ -19,6 +26,7 @@
             position: fixed; top: 0; left: 0;
             height: 100vh; z-index: 200;
             overflow-y: auto; scrollbar-width: none;
+            transition: background .3s, border-color .3s;
         }
         .sidebar::-webkit-scrollbar { display: none; }
 
@@ -26,13 +34,24 @@
             display: flex; align-items: center; gap: 10px;
             padding: 16px 16px 14px;
             border-bottom: 1px solid #f0f0f0;
+            background: linear-gradient(135deg, #f0f7ff, #faf5ff);
+            transition: background .3s, border-color .3s;
         }
         .sidebar-logo-icon {
-            width: 34px; height: 34px; background: #dbeafe;
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
             border-radius: 10px; display: flex; align-items: center;
-            justify-content: center; color: #1d4ed8; font-size: 17px; flex-shrink: 0;
+            justify-content: center; color: #fff; font-size: 17px; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(59,130,246,.25);
+            transition: transform .2s;
         }
-        .sidebar-logo-text { font-size: 15px; font-weight: 600; color: #111827; }
+        .sidebar-logo-icon:hover { transform: rotate(-8deg) scale(1.08); }
+        .sidebar-logo-text {
+            font-size: 16px; font-weight: 700;
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
         .sidebar-nav { padding: 10px 10px; flex: 1; }
         .sidebar-group { margin-bottom: 4px; }
@@ -44,23 +63,39 @@
 
         .sidebar-item {
             display: flex; align-items: center; gap: 9px;
-            padding: 7px 10px; border-radius: 8px;
+            padding: 8px 10px; border-radius: 8px;
             font-size: 13px; color: #6b7280;
             text-decoration: none;
-            transition: background .15s, color .15s;
+            transition: all .2s cubic-bezier(.22,1,.36,1);
             white-space: nowrap;
+            position: relative;
         }
-        .sidebar-item i { font-size: 16px; flex-shrink: 0; }
+        .sidebar-item i { font-size: 16px; flex-shrink: 0; transition: transform .2s; }
         .sidebar-item:hover { background: #f8fafc; color: #111827; }
-        .sidebar-item.active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
-        .sidebar-item.active i { color: #2563eb; }
+        .sidebar-item:hover i { transform: scale(1.15); }
+        .sidebar-item.active {
+            background: linear-gradient(135deg, #eff6ff, #eef2ff);
+            color: #1d4ed8; font-weight: 500;
+            box-shadow: 0 1px 4px rgba(29,78,216,.08);
+        }
+        .sidebar-item.active i { color: #2563eb; transform: scale(1.1); }
+        .sidebar-item.active::after {
+            content: '';
+            position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+            width: 3px; height: 20px;
+            background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+            border-radius: 4px 0 0 4px;
+        }
 
         .topbar {
-            height: 52px; background: #fff;
-            border-bottom: 1px solid #e9ecef;
+            height: 52px;
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(233,236,239,.8);
             display: flex; align-items: center;
             justify-content: space-between;
             padding: 0 20px; position: sticky; top: 0; z-index: 100;
+            transition: background .3s, border-color .3s;
         }
         .topbar-title { font-size: 14px; font-weight: 600; color: #111827; }
         .topbar-right { display: flex; align-items: center; gap: 10px; }
@@ -70,14 +105,24 @@
             padding: 5px 10px 5px 5px;
             border: 1px solid #e9ecef; border-radius: 10px;
             background: #fff; cursor: pointer;
+            transition: all .2s;
+        }
+        .topbar-user:hover {
+            border-color: #c7d2fe;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            transform: translateY(-1px);
         }
         .topbar-avatar {
-            width: 28px; height: 28px;
-            background: #dbeafe; color: #1d4ed8;
+            width: 30px; height: 30px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-size: 11px; font-weight: 600;
+            box-shadow: 0 1px 4px rgba(59,130,246,.25);
+            transition: transform .2s;
         }
+        .topbar-user:hover .topbar-avatar { transform: scale(1.08); }
         .topbar-name { font-size: 12px; font-weight: 500; color: #111827; line-height: 1.2; }
         .topbar-role { font-size: 10px; }
         .role-admin    { color: #1d4ed8; }
@@ -88,7 +133,12 @@
         .nav-dropdown {
             border: 1px solid #e9ecef !important; border-radius: 12px !important;
             padding: 6px !important; min-width: 190px;
-            box-shadow: 0 4px 16px rgba(0,0,0,.08) !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,.1) !important;
+            animation: dropIn .2s ease;
+        }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
         .nav-dropdown-header {
             padding: 8px 12px; border-bottom: 1px solid #f0f0f0; margin-bottom: 4px;
@@ -100,30 +150,53 @@
             padding: 8px 12px; font-size: 13px; color: #dc3545;
             border-radius: 8px; cursor: pointer;
             display: flex; align-items: center; gap: 8px;
-            transition: background .15s;
+            transition: all .15s;
         }
-        .btn-logout:hover { background: #fee2e2; }
+        .btn-logout:hover { background: #fee2e2; transform: translateX(2px); }
 
         .main-wrapper { margin-left: 210px; display: flex; flex-direction: column; min-height: 100vh; flex: 1; }
         .main-content { padding: 24px; flex: 1; }
 
         .flash-success {
             display: flex; align-items: center; gap: 10px;
-            background: #f0fdf4; border: 1px solid #bbf7d0;
+            background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+            border: 1px solid #bbf7d0;
             border-radius: 10px; padding: 12px 16px;
             margin-bottom: 20px; font-size: 13px; color: #166534;
+            animation: flashIn .4s ease both;
         }
         .flash-error {
             display: flex; align-items: center; gap: 10px;
-            background: #fef2f2; border: 1px solid #fecaca;
+            background: linear-gradient(135deg, #fef2f2, #fef2f2);
+            border: 1px solid #fecaca;
             border-radius: 10px; padding: 12px 16px;
             margin-bottom: 20px; font-size: 13px; color: #991b1b;
+            animation: flashIn .4s ease both;
+        }
+        @keyframes flashIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
         .flash-close {
             margin-left: auto; background: none; border: none;
             color: inherit; opacity: .5; cursor: pointer; font-size: 12px;
+            transition: opacity .15s, transform .15s;
         }
-        .flash-close:hover { opacity: 1; }
+        .flash-close:hover { opacity: 1; transform: scale(1.2); }
+
+        #darkToggle {
+            width: 36px; height: 36px;
+            border: 1px solid #e9ecef; border-radius: 8px;
+            background: #fff; color: #6c757d;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        #darkToggle:hover {
+            background: #f8fafc;
+            border-color: #c7d2fe;
+            transform: rotate(15deg);
+        }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); transition: transform .25s; }
@@ -156,9 +229,15 @@
             <div class="sidebar-group">
                 <div class="sidebar-group-label">Utama</div>
                 <a href="{{ route('dashboard') }}"
-                   class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                   class="sidebar-item {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.settings') ? 'active' : '' }}">
                     <i class="bi bi-speedometer2"></i> Dashboard
                 </a>
+                @if(in_array($role, ['admin', 'operator']))
+                <a href="{{ route('dashboard.settings') }}"
+                   class="sidebar-item {{ request()->routeIs('dashboard.settings') ? 'active' : '' }}">
+                    <i class="bi bi-gear"></i> Pengaturan Dashboard
+                </a>
+                @endif
             </div>
 
             {{-- ── Akademik (admin, operator & dosen) ── --}}
@@ -215,6 +294,14 @@
                 <a href="{{ route('nilai.index') }}"
                    class="sidebar-item {{ request()->routeIs('nilai.*') ? 'active' : '' }}">
                     <i class="bi bi-clipboard-check"></i> Nilai
+                </a>
+                <a href="{{ route('kelayakan.index') }}"
+                   class="sidebar-item {{ request()->routeIs('kelayakan.*') ? 'active' : '' }}">
+                    <i class="bi bi-check2-circle"></i> Kelayakan
+                </a>
+                <a href="{{ route('manajemen-belajar.index') }}"
+                   class="sidebar-item {{ request()->routeIs('manajemen-belajar.*') ? 'active' : '' }}">
+                    <i class="bi bi-lightbulb"></i> Manajemen Belajar
                 </a>
             </div>
             @endif
@@ -283,6 +370,9 @@
             </div>
 
             <div class="topbar-right">
+                <button id="darkToggle" title="Toggle tema gelap/terang">
+                    <i class="bi bi-moon" id="darkIcon"></i>
+                </button>
                 <div class="dropdown">
                     <button class="topbar-user dropdown-toggle" data-bs-toggle="dropdown">
                         <div class="topbar-avatar">
@@ -352,6 +442,32 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 <script>
+    // ── Dark Mode Toggle ──
+    (function(){
+        var html = document.documentElement;
+        var icon = document.getElementById('darkIcon');
+        var btn  = document.getElementById('darkToggle');
+        var saved = localStorage.getItem('sia_theme');
+
+        function applyTheme(isDark) {
+            html.classList.toggle('dark', isDark);
+            icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon';
+            btn.style.background = isDark ? '#1e293b' : '#fff';
+            btn.style.color = isDark ? '#fbbf24' : '#6c757d';
+            btn.style.borderColor = isDark ? '#334155' : '#e9ecef';
+            var dash = document.getElementById('appDash');
+            if (dash) dash.classList.toggle('dark', isDark);
+        }
+
+        applyTheme(saved === 'dark');
+
+        btn.addEventListener('click', function() {
+            var isDark = html.classList.toggle('dark');
+            localStorage.setItem('sia_theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark);
+        });
+    })();
+
     function openSidebar() {
         document.getElementById('sidebar').classList.add('open');
         document.getElementById('sidebarOverlay').classList.add('show');

@@ -2,60 +2,8 @@
 
 @section('title', 'Tambah Kelas')
 
-@section('header-nav')
-    <a href="{{ route('dashboard') }}"
-       class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-
-    <a href="{{ route('data-mahasiswa') }}"
-       class="nav-link-item {{ request()->routeIs('data-mahasiswa') ? 'active' : '' }}">
-        <i class="bi bi-people"></i> Mahasiswa
-    </a>
-
-    <a href="{{ route('dosen.index') }}"
-       class="nav-link-item {{ request()->routeIs('dosen.*') ? 'active' : '' }}">
-        <i class="bi bi-person-badge"></i> Dosen
-    </a>
-
-    <a href="{{ route('program-studi.index') }}"
-       class="nav-link-item {{ request()->routeIs('program-studi.*') ? 'active' : '' }}">
-        <i class="bi bi-mortarboard"></i> Program Studi
-    </a>
-
-    <a href="{{ route('mata-kuliah.index') }}"
-       class="nav-link-item {{ request()->routeIs('mata-kuliah.*') ? 'active' : '' }}">
-        <i class="bi bi-book"></i> Mata Kuliah
-    </a>
-
-    <a href="{{ route('ruang.index') }}"
-       class="nav-link-item {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-        <i class="bi bi-door-open"></i> Ruang
-    </a>
-
-    <a href="{{ route('kelas.index') }}"
-       class="nav-link-item {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
-        <i class="bi bi-easel2"></i> Kelas
-    </a>
-
-    <a href="{{ route('users.index') }}"
-       class="nav-link-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <i class="bi bi-gear"></i> Pengguna
-    </a>
-@endsection
-
 @push('styles')
 <style>
-    /* ── Icon wrap ── */
-    .icon-wrap {
-        width: 42px; height: 42px;
-        background: #dbeafe;
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-    }
-    .icon-wrap i { font-size: 20px; color: #1d4ed8; }
-
     /* ── Breadcrumb ── */
     .breadcrumb-wrap {
         display: flex; align-items: center; gap: 6px;
@@ -68,18 +16,7 @@
     /* Page header description */
     .page-desc { font-size: 13px; color: #6c757d; margin: 0; }
 
-    /* ── Form card ── */
-    .form-card {
-        background: #fff;
-        border: 1px solid #e9ecef;
-        border-radius: 16px;
-        overflow: hidden;
-    }
-    .form-card-header {
-        padding: 16px 24px;
-        border-bottom: 1px solid #f0f0f0;
-        display: flex; align-items: center; gap: 10px;
-    }
+    /* ── Form card icon / header extras ── */
     .form-card-header-icon {
         width: 32px; height: 32px;
         background: #dbeafe; border-radius: 8px;
@@ -89,7 +26,6 @@
     .form-card-header-icon i { font-size: 15px; color: #1d4ed8; }
     .form-card-header-title  { font-size: 13px; font-weight: 600; color: #212529; }
     .form-card-header-sub    { font-size: 11px; color: #6c757d; margin-top: 1px; }
-    .form-card-body { padding: 20px 24px 24px; }
 
     /* ── Form controls ── */
     .form-label-custom {
@@ -257,37 +193,6 @@
     .preview-row:last-child { border-bottom: none; }
     .preview-row .pk { color: #9ca3af; }
     .preview-row .pv { font-weight: 500; color: #374151; text-align: right; }
-
-    /* Buttons */
-    .btn-submit {
-        background: #1d4ed8; color: #fff;
-        border: none; border-radius: 8px;
-        padding: 0 28px; font-size: 14px; font-weight: 500;
-        height: 42px; display: inline-flex; align-items: center; gap: 7px;
-        transition: background .15s; cursor: pointer;
-    }
-    .btn-submit:hover { background: #1e40af; }
-    .btn-submit:disabled { background: #93c5fd; cursor: not-allowed; }
-    .btn-cancel {
-        background: #fff; color: #6c757d;
-        border: 1px solid #dee2e6; border-radius: 8px;
-        padding: 0 20px; font-size: 14px;
-        height: 42px; display: inline-flex; align-items: center; gap: 7px;
-        text-decoration: none; transition: background .15s;
-    }
-    .btn-cancel:hover { background: #f8fafc; color: #495057; }
-
-    /* Alert error */
-    .alert-error {
-        background: #fef2f2; border: 1px solid #fecaca;
-        border-radius: 10px; padding: 12px 16px;
-        font-size: 13px; color: #991b1b;
-        display: flex; gap: 10px; align-items: flex-start;
-        margin-bottom: 20px;
-    }
-    .alert-error i { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-    .alert-error ul { margin: 4px 0 0 0; padding-left: 16px; }
-    .alert-error ul li { margin-bottom: 2px; }
 </style>
 @endpush
 

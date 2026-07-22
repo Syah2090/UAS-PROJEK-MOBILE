@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             'name'     => 'Admin',
             'email'    => 'admin@kampus.com',
             'password' => bcrypt('password'),
-            'role'     => 'Admin',
+            'role'     => 'admin',
             'status'   => 'Active',
         ]);
 
@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             'name'     => 'Operator',
             'email'    => 'operator@kampus.com',
             'password' => bcrypt('password'),
-            'role'     => 'Operator',
+            'role'     => 'operator',
             'status'   => 'Active',
         ]);
 
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
             'name'     => 'Dosen',
             'email'    => 'dosen@kampus.com',
             'password' => bcrypt('password'),
-            'role'     => 'Dosen',
+            'role'     => 'dosen',
             'status'   => 'Active',
         ]);
 
@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
             'name'     => 'Mahasiswa',
             'email'    => 'mhs@kampus.com',
             'password' => bcrypt('password'),
-            'role'     => 'Mahasiswa',
+            'role'     => 'mahasiswa',
             'status'   => 'Active',
         ]);
     }

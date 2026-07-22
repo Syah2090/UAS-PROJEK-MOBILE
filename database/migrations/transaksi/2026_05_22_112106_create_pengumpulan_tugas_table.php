@@ -13,8 +13,9 @@ return new class extends Migration
             $table->foreignId('tugas_id')
                   ->constrained('tugas')
                   ->cascadeOnDelete();
-            $table->foreignId('mahasiswa_id')
-                  ->constrained('mahasiswa')
+            $table->string('mahasiswa_nim');
+            $table->foreign('mahasiswa_nim')
+                  ->references('nim')->on('mahasiswa')
                   ->cascadeOnDelete();
             $table->string('file_tugas')->nullable();
             $table->datetime('tgl_kumpul');
@@ -22,8 +23,7 @@ return new class extends Migration
             $table->enum('status', ['Tepat_waktu', 'Terlambat']);
             $table->timestamps();
 
-            // Satu mahasiswa hanya bisa kumpul sekali per tugas
-            $table->unique(['tugas_id', 'mahasiswa_id']);
+            $table->unique(['tugas_id', 'mahasiswa_nim']);
         });
     }
 

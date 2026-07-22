@@ -11,20 +11,23 @@ return new class extends Migration
         Schema::create('krs', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('mahasiswa_id')
-                  ->constrained('mahasiswa')
+            $table->string('mahasiswa_nim');
+            $table->foreign('mahasiswa_nim')
+                  ->references('nim')->on('mahasiswa')
                   ->cascadeOnDelete();
 
             $table->foreignId('kelas_id')
                   ->constrained('kelas')
                   ->cascadeOnDelete();
 
+            $table->date('tgl_daftar')->nullable();
+
             $table->enum('status', ['Active', 'Inactive'])
                   ->default('Active');
 
             $table->timestamps();
 
-            $table->unique(['mahasiswa_id', 'kelas_id']);
+            $table->unique(['mahasiswa_nim', 'kelas_id']);
         });
     }
 
